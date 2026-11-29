@@ -2028,6 +2028,181 @@ export const PAIR_DEEP_DIVES: Record<string, PairDeepDive> = {
       },
     ],
   },
+  "png-to-svg": {
+    exampleHeading: "Worked example: a PNG photo wrapped as an SVG",
+    example: [
+      "Take a 4000 x 3000 photo saved as PNG, about 10 to 14 MB. Converting it to SVG gives a file of about 13 to 19 MB, because the tool embeds the image as a PNG inside the SVG markup, and base64 encoding inflates the PNG by a third, to about 13 to 19 MB, plus a small amount of XML wrapper. The SVG is a bigger container for the same pixels, not a smaller or sharper version of the photo.",
+      "One thing does survive the trip: transparency. The embedded PNG carries its alpha channel, so a transparent logo or cutout stays transparent inside the SVG wrapper, and it still shows whatever sits behind it. That is the one property this conversion preserves that a conversion to JPG would destroy. What it does not do is turn the picture into a vector: the image inside is still pixels and will blur when enlarged.",
+    ],
+    edgeCases: [
+      {
+        title: "Transparency survives inside the wrapper",
+        body: "The SVG embeds a PNG, and PNG stores a full alpha channel, so a transparent PNG stays transparent after conversion. This is the one raster-to-SVG direction where the alpha channel is safe. Converting the same PNG to JPG would flatten it onto a solid background instead.",
+      },
+      {
+        title: "The file grows by about a third",
+        body: "A 10 to 14 MB PNG becomes a 13 to 19 MB SVG, because base64 encoding adds a third on top of the PNG. Do not convert to SVG to save space: for a PNG source it is the one direction in which the file reliably grows, and the PNG is already the smaller file.",
+      },
+      {
+        title: "Some systems reject the embedded kind of SVG",
+        body: "A few upload forms and design tools accept SVG files but strip or refuse embedded images inside them, because they expect pure vector shapes. If the destination rejects the file, keep the PNG, which every image system accepts, or convert to WebP instead.",
+      },
+    ],
+    betterChoice:
+      "Convert PNG to SVG only when a destination accepts SVG and refuses PNG, such as an upload form or a design tool that only takes SVG input. For everything else, keep the PNG, or convert to WebP or AVIF, which keep the transparency and are several times smaller.",
+    faqs: [
+      {
+        question: "Does the transparency survive converting PNG to SVG?",
+        answer:
+          "Yes. The converter embeds your PNG inside the SVG wrapper, and PNG stores a full alpha channel, so a transparent logo or cutout stays transparent in the SVG and still shows whatever sits behind it. This is different from converting to JPG, which flattens transparent pixels onto a solid background colour.",
+      },
+      {
+        question: "Why is the SVG bigger than my PNG?",
+        answer:
+          "Because the SVG is not a new encoding of the picture: it is the same PNG embedded as base64 text inside an SVG file, and base64 encoding inflates binary data by a third. A 10 to 14 MB PNG becomes a 13 to 19 MB SVG. The wrapper adds size and gains nothing for display, so use it only when a destination specifically requires an .svg file.",
+      },
+    ],
+  },
+  "webp-to-svg": {
+    exampleHeading: "Worked example: a WebP photo wrapped as an SVG",
+    example: [
+      "Take a 4000 x 3000 photo saved as WebP, about 1.5 to 3 MB. Converting it to SVG gives a file of about 13 to 19 MB, roughly 4 to 13 times bigger than the WebP. The size jump is the biggest of any pair in this set, because the SVG embeds the picture as a PNG, and the same photo as a PNG is 10 to 14 MB before base64 encoding adds another third. The efficiency of the WebP is thrown away in the conversion, and the SVG carries the full PNG weight of the pixels.",
+      "Transparency does survive: WebP stores a full alpha channel, and the embedded PNG stores one too, so a transparent WebP stays transparent inside the SVG. What does not survive is the file size advantage that made you choose WebP in the first place, and the picture is still pixels inside the wrapper, not a vector, so it blurs when enlarged.",
+    ],
+    edgeCases: [
+      {
+        title: "The size jump is the largest of any conversion here",
+        body: "A 1.5 to 3 MB WebP becomes a 13 to 19 MB SVG, about 4 to 13 times bigger, because the PNG embed is 10 to 14 MB no matter how small the WebP was. If file size matters at all, this is the worst direction to convert in.",
+      },
+      {
+        title: "Transparency survives the trip",
+        body: "Both WebP and PNG store a full alpha channel, so a transparent WebP stays transparent inside the SVG wrapper. The one thing to check is the destination: some systems that accept SVG strip embedded images, and then the transparency goes with them.",
+      },
+      {
+        title: "Animation is lost",
+        body: "An animated WebP becomes a single still image: only the first frame is kept, and the motion is gone. If the animation is the point, keep the WebP, or convert to a format that supports animation.",
+      },
+    ],
+    betterChoice:
+      "Convert WebP to SVG only when a destination accepts SVG and refuses WebP. For display, sharing, or storage, keep the WebP: it is several times smaller, it keeps the transparency, and it opens everywhere a modern browser or image app is used.",
+    faqs: [
+      {
+        question: "Why does my small WebP become a huge SVG?",
+        answer:
+          "Because the SVG does not contain your WebP at all: it contains the same picture re-encoded as a PNG and embedded as base64 text. A 4000 by 3000 photo is 1.5 to 3 MB as a WebP but 10 to 14 MB as a PNG, and base64 adds another third, so the SVG lands at 13 to 19 MB. The conversion throws away everything that made the WebP small.",
+      },
+      {
+        question: "Does the WebP transparency survive converting to SVG?",
+        answer:
+          "Yes. WebP stores a full alpha channel and so does the embedded PNG, so a transparent WebP stays transparent inside the SVG wrapper. The picture is still pixels, not a vector, so it will blur when enlarged, and some systems that accept SVG refuse embedded images, in which case keep the WebP.",
+      },
+    ],
+  },
+  "avif-to-svg": {
+    exampleHeading: "Worked example: an AVIF photo wrapped as an SVG",
+    example: [
+      "Take a 4000 x 3000 photo saved as AVIF, about 1.5 MB. Converting it to SVG gives a file of about 13 to 19 MB, roughly 9 to 13 times bigger than the AVIF. The SVG embeds the picture as a PNG, and the same photo as a PNG is 10 to 14 MB before base64 encoding adds another third. Everything that made AVIF the smallest file on the page is thrown away in the conversion.",
+      "Two properties change on the way. Transparency survives, because AVIF and PNG both store a full alpha channel, so a transparent AVIF stays transparent inside the wrapper. Colour depth does not: an AVIF can hold HDR or wide-gamut colour, and the PNG embed narrows it to standard 8-bit colour, so very bright highlights and deep colours are clipped to the range a normal screen shows.",
+    ],
+    edgeCases: [
+      {
+        title: "HDR and wide colour are narrowed to 8-bit",
+        body: "The SVG embeds a PNG, and PNG stores 8-bit standard colour, so an AVIF with HDR highlights or a wide colour gamut loses the extra range in the conversion. The picture still looks right on a normal screen, but the HDR data is gone, and converting back to AVIF will not bring it back.",
+      },
+      {
+        title: "Transparency survives the trip",
+        body: "Both AVIF and PNG store a full alpha channel, so a transparent AVIF stays transparent inside the SVG wrapper. The one thing to check is the destination: some systems that accept SVG strip embedded images, and then the transparency goes with them.",
+      },
+      {
+        title: "Animation is lost",
+        body: "An animated AVIF becomes a single still image: only the first frame is kept, and the motion is gone. If the animation is the point, keep the AVIF, or convert to a format that supports animation.",
+      },
+    ],
+    betterChoice:
+      "Convert AVIF to SVG only when a destination accepts SVG and refuses AVIF. For display, sharing, or storage, keep the AVIF: it is roughly a tenth the size, it keeps the transparency, and it keeps the colour range the SVG throws away.",
+    faqs: [
+      {
+        question: "Does the AVIF transparency survive converting to SVG?",
+        answer:
+          "Yes. AVIF stores a full alpha channel and so does the embedded PNG, so a transparent AVIF stays transparent inside the SVG wrapper. The picture is still pixels, not a vector, so it will blur when enlarged, and some systems that accept SVG refuse embedded images, in which case keep the AVIF.",
+      },
+      {
+        question: "Will the SVG keep my AVIF HDR colours?",
+        answer:
+          "No. The SVG embeds the picture as a PNG, which stores 8-bit standard colour, so HDR highlights and wide-gamut colours are clipped to the range a normal screen shows. The result still looks right on an ordinary display, but the extra colour data is gone, and converting the SVG back to AVIF will not restore it.",
+      },
+    ],
+  },
+  "bmp-to-svg": {
+    exampleHeading: "Worked example: a BMP photo wrapped as an SVG",
+    example: [
+      "Take a 4000 x 3000 photo saved as BMP, 36.0 MB. Converting it to SVG gives a file of about 13 to 19 MB, roughly half the size of the BMP. This is the one direction in which the SVG is smaller than the source, because BMP stores every pixel raw at 3 bytes each with no compression at all, while the SVG embeds the picture as a PNG, and PNG compression squeezes the same pixels down to 10 to 14 MB before base64 encoding adds a third.",
+      "Smaller than the BMP is not the same as small. The SVG is still bigger than the PNG it embeds, 13 to 19 MB against 10 to 14 MB, and the picture inside is still pixels, not a vector, so it blurs when enlarged. The conversion is a way out of the BMP format, not a way to a small file.",
+    ],
+    edgeCases: [
+      {
+        title: "The SVG is smaller than the BMP, but bigger than a PNG",
+        body: "A 36.0 MB BMP becomes a 13 to 19 MB SVG, because the PNG embed compresses far better than raw BMP data. But the PNG itself is 10 to 14 MB, so converting BMP to PNG directly gives a smaller file than converting BMP to SVG. Use SVG only when the destination demands it.",
+      },
+      {
+        title: "BMP has no transparency to keep",
+        body: "BMP stores no alpha channel, so there is no transparency to lose or to gain. The SVG wrapper holds an opaque picture, and converting it to a format with transparency, such as PNG or WebP, will not invent a transparent background: every pixel is solid.",
+      },
+      {
+        title: "Rare BMP variants may fail to decode",
+        body: "A few BMP files use 32-bit colour or RLE compression, which browsers do not always decode. If the conversion fails, open the BMP in an image editor and re-save it as a standard 24-bit BMP or as a PNG first, then convert.",
+      },
+    ],
+    betterChoice:
+      "Convert BMP to PNG instead of SVG unless the destination specifically requires an .svg file. The PNG is smaller than the SVG, opens everywhere, and keeps every pixel exactly. Use the SVG wrapper only to get a BMP through a door that accepts SVG and nothing else.",
+    faqs: [
+      {
+        question: "Why is the SVG smaller than my BMP?",
+        answer:
+          "Because BMP stores every pixel raw, 3 bytes each with no compression, while the SVG embeds the same picture as a PNG, and PNG compression squeezes it down. A 4000 by 3000 BMP is 36.0 MB; the same picture as a PNG is 10 to 14 MB, and the SVG is that PNG plus a third for base64 encoding, about 13 to 19 MB. The SVG is smaller than the BMP, but the PNG is smaller still.",
+      },
+      {
+        question: "Can I convert BMP to SVG to save space?",
+        answer:
+          "No, not really. The SVG is smaller than the BMP, but it is bigger than a straight BMP to PNG conversion, which gives 10 to 14 MB against the SVG 13 to 19 MB for a 4000 by 3000 photo. Convert BMP to PNG for the smallest faithful file, and use SVG only when a destination specifically requires an .svg file.",
+      },
+    ],
+  },
+  "gif-to-svg": {
+    exampleHeading: "Worked example: a GIF still wrapped as an SVG",
+    example: [
+      "Take a 480 by 270 GIF still, about 20 to 60 KB. Converting it to SVG gives a file of about 27 to 80 KB: the tool embeds the picture as a PNG, which for a still of this size is typically 20 to 60 KB, and base64 encoding adds a third. The SVG is roughly the same size as the GIF, sometimes a little bigger, and it is the one raster-to-SVG direction where the file does not balloon.",
+      "The picture inside is still pixels, not a vector, so it blurs when enlarged, and the 256-colour palette stays: the PNG embed keeps exactly the colours the GIF had, no more. The 1-bit transparency of the GIF does survive as PNG alpha, but the edges stay hard, because a GIF pixel is either fully transparent or fully solid, with no soft fade in between.",
+    ],
+    edgeCases: [
+      {
+        title: "Animation is lost",
+        body: "A GIF with 40 frames at 10 frames per second becomes one still image: only the first frame is kept, and the motion is gone. If the animation is the point, keep the GIF, or convert to a format that supports animation such as WebP or AVIF.",
+      },
+      {
+        title: "Transparency survives, but the edges stay hard",
+        body: "GIF transparency is a single on-or-off switch per pixel, and the PNG embed keeps that as a hard-edged alpha channel, so a transparent GIF stays transparent inside the SVG. Soft shadows, glows, and feathered edges do not survive, because the GIF never had them: they turn hard and jagged.",
+      },
+      {
+        title: "The 256-colour palette stays",
+        body: "A GIF holds at most 256 colours, and the PNG embed keeps exactly those colours. Converting to SVG does not recover the colours the GIF threw away, and a photo-like GIF keeps its banded skies and flat gradients.",
+      },
+    ],
+    betterChoice:
+      "Convert GIF to SVG only when a destination accepts SVG and refuses GIF. For a still image, keep the GIF or convert to PNG, which is the same size or smaller and opens everywhere. For an animation, keep the GIF: the SVG keeps only the first frame.",
+    faqs: [
+      {
+        question: "Will my GIF animation survive converting to SVG?",
+        answer:
+          "No. SVG is a still-image wrapper here, so only the first frame of your GIF is kept. A 40-frame GIF at 10 frames per second becomes one still picture. If the motion is the point, keep the GIF, or convert to a format that supports animation such as WebP or AVIF instead.",
+      },
+      {
+        question: "Does the GIF transparency survive converting to SVG?",
+        answer:
+          "Yes, as far as a GIF can have transparency. The converter embeds your GIF as a PNG inside the SVG wrapper, and PNG stores an alpha channel, so the transparent pixels stay transparent. But GIF transparency is one bit per pixel, fully clear or fully solid, so soft shadows and feathered edges turn hard and jagged, and they stay that way in the SVG.",
+      },
+    ],
+  },
 };
 
 /** Deep dive for this pair's page, or null when the pair has none. */

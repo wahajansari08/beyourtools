@@ -29,7 +29,7 @@ export const batch10: BlogPost[] = [
 <h2>Converting to and from SVG</h2>
 <p>To convert a raster logo to an SVG container, use our <a href="/image-converter/png-to-svg">PNG to SVG converter</a>. Note that this wraps the raster image in an SVG file - it doesn't perform vector tracing. For true vector paths from a raster image, a dedicated tracing tool like Inkscape or Adobe Illustrator is needed.</p>
 
-<p>To convert SVG to raster formats for use in contexts that don't support SVG - email clients, social media, certain apps - use our <a href="/image-converter/svg-to-png">SVG to PNG</a>, <a href="/image-converter/svg-to-jpg">SVG to JPG</a>, or <a href="/image-converter/svg-to-webp">SVG to WebP</a> converters.</p>
+<p>To convert SVG to raster formats for use in contexts that don't support SVG - email clients, social media, certain apps - use our <a href="/image-converter/svg-to-png">SVG to PNG</a>, <a href="/image-converter/svg-to-jpg">SVG to JPG</a>, or <a href="/image-converter/svg-to-webp">SVG to WebP</a> converters. An SVG exported to PNG keeps its transparency, which makes it one of the cleanest ways to get a transparent PNG in the first place: our guide to <a href="/blog/how-to-make-a-transparent-png">how to make a transparent PNG</a> works through all four methods, including the ones for photos that start out as JPGs.</p>
 
 <h2>SVG as a favicon</h2>
 <p>Modern browsers support SVG favicons, which look sharp on all displays with a single file. The recommended approach in 2026 is to provide an SVG favicon for modern browsers and an ICO file as a fallback. Create the ICO from your logo PNG with our <a href="/image-converter/png-to-ico">PNG to ICO converter</a>.</p>
