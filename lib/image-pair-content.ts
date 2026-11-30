@@ -2203,6 +2203,181 @@ export const PAIR_DEEP_DIVES: Record<string, PairDeepDive> = {
       },
     ],
   },
+  "avif-to-pdf": {
+    exampleHeading: "Worked example: a 4000 x 3000 photo from AVIF to PDF",
+    example: [
+      "Take a typical 4000 x 3000 photo stored as AVIF, about 1.5 MB. The PDF embeds the image as a JPEG at quality 92, so the page typically lands around 2 to 4 MB, larger than the AVIF you started with, because the JPEG embed is less efficient than AVIF. Ten such pages make a PDF of about 20 to 40 MB. These are typical figures, not measurements: a noisy low light shot embeds larger, and a simple graphic embeds smaller.",
+      "The page is as big as the image. At the tool's 96 DPI placement, a 4000 pixel wide photo makes a page 1,058.4 mm wide, about five A4 widths, and a 3000 pixel tall photo makes a page 793.8 mm tall. If you need an exact A4 page, resize the image to 794 by 1123 pixels first, which is A4 at 96 DPI, and the PDF page comes out at 210 by 297 mm.",
+    ],
+    edgeCases: [
+      {
+        title: "Transparency is flattened, not kept",
+        body: "PDF is one of the opaque targets, so see-through areas are filled with the background colour you pick in the tool above (white by default) before the image is embedded. A transparent AVIF with soft edges becomes a flat picture on a solid background, so match the colour to the page the PDF will be printed or viewed on.",
+      },
+      {
+        title: "HDR and wide colour are narrowed to 8-bit",
+        body: "AVIF can hold 10-bit colour and a wide gamut; the JPEG embed holds 8-bit standard colour. For ordinary photos the difference is invisible, but a heavily graded image can lose the smoothest gradients and show faint banding after conversion.",
+      },
+      {
+        title: "Text in the image is not selectable",
+        body: "The PDF holds a picture of your image, not the image's own text layer, so words in the photo cannot be selected, copied, or searched. If the text must stay selectable, the source needs a real text layer, which no image conversion can create.",
+      },
+    ],
+    betterChoice:
+      "If the goal is sharing or printing a photo, convert to JPG instead: the same pixels in a smaller file that opens everywhere, with no page-size surprise. Use PDF only when the destination demands a PDF page, such as an upload form or a print queue that takes PDF and nothing else.",
+    faqs: [
+      {
+        question: "Why is the PDF bigger than the AVIF I started with?",
+        answer:
+          "Because the PDF does not store the AVIF. It stores a JPEG copy of the same pixels at quality 92, and JPEG is less efficient than AVIF: a 4000 by 3000 photo that is about 1.5 MB as AVIF typically embeds as a 2 to 4 MB JPEG inside the PDF. The PDF is a wrapper around a JPEG, so it inherits JPEG's size, not AVIF's.",
+      },
+      {
+        question: "Will the PDF page be A4 size?",
+        answer:
+          "Only if the image is A4-sized in pixels first. The page is sized to the image at 96 DPI, so a 4000 pixel wide photo makes a page about 1,058 mm wide, roughly five A4 widths. Resize the image to 794 by 1123 pixels first and the PDF page comes out at exactly 210 by 297 mm, which is A4.",
+      },
+    ],
+  },
+  "gif-to-jpg": {
+    exampleHeading: "Worked example: a 480 x 270 GIF still from GIF to JPG",
+    example: [
+      "Take a 480 by 270 GIF still of roughly 20 to 60 KB. Converted to JPG at the tool's default quality of 92, it typically lands around 15 to 50 KB, about the same size or a little smaller. JPG's lossy compression squeezes smooth gradients that a GIF stores as flat bands of its 256-colour palette, so a photo-like still shrinks more than a flat graphic, which may barely shrink at all. These are typical figures, not measurements: a detailed still compresses worse, and a simple one compresses better.",
+      "The saving is small because the still is already small. The point of this conversion is rarely the size: it is the destination. A JPG opens in every photo viewer, editor, and upload form, while a GIF still is often treated as an animation file, so the JPG is the more compatible still image even when it is barely smaller.",
+    ],
+    edgeCases: [
+      {
+        title: "Animation is lost, only the first frame survives",
+        body: "A GIF with 40 frames at 10 frames per second becomes one still image: only the first frame is kept, and the motion is gone. If the animation is the point, keep the GIF, or convert to a format that supports animation such as WebP or AVIF.",
+      },
+      {
+        title: "Transparency is flattened, not kept",
+        body: "JPG has no alpha channel, so see-through areas become the background colour you pick in the tool above (white by default). GIF transparency is one bit per pixel, fully clear or fully solid, so the flattened edge is hard rather than feathered, and a logo on a coloured page can end up with a visible box. Match the background colour to the page the JPG will sit on.",
+      },
+      {
+        title: "Text and sharp edges suffer first",
+        body: "JPG compresses in small blocks tuned for photographs, so small text, thin lines and hard colour boundaries develop fuzzy artefacts before photos do. A GIF still full of text is the worst case. Keep quality at 90 or above for a cleaner result, or keep the file as PNG if the text must stay crisp.",
+      },
+    ],
+    betterChoice:
+      "For a still image, convert to PNG instead when the destination accepts it: PNG keeps the still pixel-exact at a similar size and keeps the hard-edged transparency a JPG cannot. Use JPG only when the destination demands it, or when the still is photo-like and the smaller file is worth the slight softening.",
+    faqs: [
+      {
+        question: "Will my GIF animation survive converting to JPG?",
+        answer:
+          "No. JPG is a still-image format, so only the first frame of your GIF is kept. A 40-frame GIF at 10 frames per second becomes one still picture. If the motion is the point, keep the GIF, or convert to WebP or AVIF, which both support animation.",
+      },
+      {
+        question: "What happens to the transparent parts of my GIF?",
+        answer:
+          "They are flattened onto the background colour you choose in the tool above, white by default, because JPG has no alpha channel. GIF transparency is one bit per pixel, so the edge is hard rather than feathered. Pick the colour the JPG will sit on, white for documents and most web pages, so the flattened area blends in.",
+      },
+    ],
+  },
+  "gif-to-avif": {
+    exampleHeading: "Worked example: a 480 x 270 GIF still from GIF to AVIF",
+    example: [
+      "Take a 480 by 270 GIF still of roughly 20 to 60 KB. Converted to AVIF, it typically lands around 10 to 30 KB, roughly half the GIF, because AVIF is 40 to 60 percent smaller than JPG at similar quality, and the JPG of the same still is about 15 to 50 KB. These are typical figures, not measurements: a detailed still compresses worse, and a flat graphic with large solid areas compresses far better, sometimes to a few kilobytes.",
+      "The saving is small in absolute terms, because the still is already small, but the ratio is the point: AVIF is the smallest still-image format this converter produces, and it keeps the transparency that JPG throws away, so it is the best choice when the file must stay tiny and the destination accepts AVIF.",
+    ],
+    edgeCases: [
+      {
+        title: "Animation is lost, only the first frame survives",
+        body: "A GIF with 40 frames at 10 frames per second becomes one still image: only the first frame is kept, and the motion is gone. If the animation is the point, keep the GIF, or convert to WebP, which supports animation in this converter and keeps the file small.",
+      },
+      {
+        title: "AVIF encoding is slow, and some browsers fall back to WebP",
+        body: "AVIF encoding runs 5 to 20 times slower than WebP, so a large still can take a noticeable moment. If the browser cannot encode AVIF at all, the tool saves a WebP instead and says so in a warning, so check the downloaded file's extension before you rely on it being AVIF.",
+      },
+      {
+        title: "The 256-colour palette stays",
+        body: "A GIF holds at most 256 colours, and converting to AVIF does not recover the colours the GIF threw away. A photo-like GIF keeps its banded skies and flat gradients, just in a smaller file, so the AVIF is a faithful copy of a limited original, not a restoration.",
+      },
+    ],
+    betterChoice:
+      "If the destination is a browser or app that may not support AVIF, convert to WebP instead: it is typically 25 to 35 percent smaller than JPG, keeps the transparency, and opens almost everywhere. Use AVIF when size matters most and you know the destination accepts it.",
+    faqs: [
+      {
+        question: "Will my GIF animation survive converting to AVIF?",
+        answer:
+          "No, not through this converter. AVIF as a format can hold animation, but the converter keeps only the first frame of your GIF, so a 40-frame GIF at 10 frames per second becomes one still picture. If the motion is the point, keep the GIF, or convert to WebP, which supports animation here.",
+      },
+      {
+        question: "What if my browser cannot encode AVIF?",
+        answer:
+          "The tool falls back to WebP and tells you in a warning: the file is saved as WebP instead of AVIF. The WebP is still small and keeps the transparency, so it is a good result, but check the downloaded file's extension before you rely on it being AVIF, and try a Chromium-based browser if you need the AVIF itself.",
+      },
+    ],
+  },
+  "bmp-to-avif": {
+    exampleHeading: "Worked example: a 4000 x 3000 BMP from BMP to AVIF",
+    example: [
+      "Take a typical 4000 x 3000 BMP, which is 36.0 MB, because BMP stores every pixel uncompressed at 3 bytes each. Converted to AVIF, the same photo typically lands around 1 to 2 MB: a JPG at quality 92 is about 2 to 4 MB, and AVIF is 40 to 60 percent smaller than JPG at similar quality. That is the biggest shrink of any pair in this set, roughly eighteen to thirty-six times smaller than the BMP. These are typical figures, not measurements: a noisy photo compresses worse, and a simple graphic compresses far better.",
+      "A smaller case shows the same ratio. A 1920 by 1080 BMP is 6.22 MB, and it typically becomes an AVIF of about 0.4 to 0.8 MB. The ratio holds because the BMP is raw pixels and the AVIF is a modern compressed format: the shrink comes from compression, not from throwing pixels away, since the dimensions stay the same.",
+    ],
+    edgeCases: [
+      {
+        title: "No quality is gained, and some is lost",
+        body: "BMP is lossless, so the pixels are clean, but AVIF is lossy, so the conversion is a one-way shrink: the AVIF cannot give back the exact pixels the BMP held. Keep the BMP as your master if you plan to edit again, and treat the AVIF as the sharing copy.",
+      },
+      {
+        title: "AVIF encoding is slow, and some browsers fall back to WebP",
+        body: "AVIF encoding runs 5 to 20 times slower than WebP, so a 4000 by 3000 photo can take a noticeable moment. If the browser cannot encode AVIF at all, the tool saves a WebP instead and says so in a warning, so check the downloaded file's extension before you rely on it being AVIF.",
+      },
+      {
+        title: "BMP has no transparency to keep",
+        body: "BMP stores no alpha channel, so there is nothing transparent to preserve, and the AVIF comes out fully opaque. Rare 32-bit or RLE-compressed BMPs may also fail to decode in the browser, in which case open the file in an editor and re-save it as an ordinary 24-bit BMP first.",
+      },
+    ],
+    betterChoice:
+      "AVIF is the smallest file this converter produces, but WebP is the safer pick when the destination is unknown: it is typically 25 to 35 percent smaller than JPG, opens almost everywhere, and the same 4000 by 3000 BMP becomes a WebP of about 1.3 to 3 MB. Keep the BMP as the master in every case.",
+    faqs: [
+      {
+        question: "Will converting BMP to AVIF lose quality?",
+        answer:
+          "A little, by design. BMP is lossless, so it holds the exact pixels, while AVIF is lossy, so it discards fine detail the eye rarely notices. At the tool's default quality the loss is invisible at normal viewing sizes, but it is one-way: converting back to BMP will not restore the exact original pixels. Keep the BMP as your master and use the AVIF for sharing.",
+      },
+      {
+        question: "Why is the AVIF so much smaller than the BMP?",
+        answer:
+          "Because the BMP stores every pixel uncompressed, 3 bytes each, so a 4000 by 3000 photo is 36.0 MB before anything else. AVIF compresses the same pixels with a modern codec, discarding fine detail the eye rarely notices, so the same photo typically lands around 1 to 2 MB. The dimensions stay the same: only the storage changes.",
+      },
+    ],
+  },
+  "svg-to-pdf": {
+    exampleHeading: "Worked example: a logo SVG from SVG to PDF",
+    example: [
+      "Take a logo SVG of about 8 KB and rasterise it at 2000 by 2000 pixels. The PDF embeds it as a JPEG at quality 92, so the page typically lands around 50 to 150 KB for a flat logo, and 300 to 600 KB for a detailed illustration. These are typical figures, not measurements, and they match the JPG of the same rasterisation, because the PDF is a wrapper around that JPEG. A 4000 by 4000 rasterisation is four times the pixels and typically lands around 200 to 600 KB for a logo.",
+      "The page is as big as the rasterised image. At the tool's 96 DPI placement, a 2000 pixel wide logo makes a page 529.2 mm wide, about two and a half A4 widths. If you need an exact A4 page, rasterise the SVG to 794 by 1123 pixels first, which is A4 at 96 DPI, and the PDF page comes out at 210 by 297 mm.",
+    ],
+    edgeCases: [
+      {
+        title: "Text becomes pixels, not selectable text",
+        body: "The SVG is drawn onto a canvas and embedded as a JPEG, so any text in the logo becomes part of the picture. It cannot be selected, copied, or searched in the PDF, and it does not scale as vector text. If the text must stay selectable, export the SVG to PDF from a design tool instead, which keeps the text as real text.",
+      },
+      {
+        title: "Transparency is flattened, not kept",
+        body: "PDF is one of the opaque targets, so see-through areas are filled with the background colour you pick in the tool above (white by default) before the image is embedded. A transparent logo becomes a flat picture on a solid background, so match the colour to the page the PDF will be printed or viewed on.",
+      },
+      {
+        title: "Fonts may fall back",
+        body: "The SVG is rendered by the browser before conversion, so text set in a font the system does not have is drawn in a fallback font, and the PDF keeps that fallback. Convert text to outlines in the design tool first if the exact letterforms matter, or rasterise at a larger size so the fallback still looks clean.",
+      },
+    ],
+    betterChoice:
+      "For print, export the SVG to PDF from a design tool such as Figma, Illustrator, or Inkscape, which keeps the artwork and the text as vectors that scale cleanly to any size. Use this converter only when a quick raster PDF is enough, such as an upload form that takes PDF and nothing else.",
+    faqs: [
+      {
+        question: "Is the text in my PDF selectable after converting SVG to PDF?",
+        answer:
+          "No. The SVG is drawn onto a canvas and embedded in the PDF as a JPEG image, so any text in the logo becomes part of the picture and cannot be selected, copied, or searched. If the text must stay selectable, export the SVG to PDF from a design tool, which keeps the text as real vector text.",
+      },
+      {
+        question: "Will my logo stay sharp in the PDF?",
+        answer:
+          "It stays as sharp as the rasterisation you chose. The PDF embeds the image at the pixel size the converter produces, so a logo rasterised at 2000 by 2000 stays crisp at that size, but it is pixels, not vectors, and zooming far past 100 percent will show the pixels. For a logo that must scale to any size, export the SVG to PDF from a design tool instead.",
+      },
+    ],
+  },
 };
 
 /** Deep dive for this pair's page, or null when the pair has none. */
