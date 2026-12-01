@@ -259,6 +259,7 @@ export const pdfTools: PdfToolDef[] = [
       { question: "Can I merge only some pages from each PDF?", answer: "Yes. Expand a file to pick individual pages, include or exclude them, and merge just the pages you chose. A single file can even be merged on its own, which is a handy way to extract a page selection into a new document." },
       { question: "Does merging change the order of my files?", answer: "No, files merge in the order you arrange them, and you can reorder them before merging or sort them A to Z. Check the order in the list before you click merge, because the merged document keeps exactly that sequence." },
       { question: "Will merging reduce the quality of my PDFs?", answer: "No. Merging copies whole pages into a new document without re-encoding them, so text, images, and formatting come out exactly as they were. A merged file is larger because it contains more pages, not because anything was degraded." },
+      { question: "Can I merge PDF and JPG files together?", answer: "Not in one step: this tool only takes PDF files. Convert each JPG to a PDF first with the JPG to PDF tool, which takes JPG and JPEG files only and makes one page per image, then add those PDFs to the merge list in the order you want them. Our blog guide How to Merge PDF and JPG Files into One PDF walks through the full workflow, including the PNG version of the same trick." },
     ],
   },
   {

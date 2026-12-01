@@ -37,6 +37,7 @@ export default function AudioConverterPage() {
         { question: "Which output formats are available?", answer: "MP3, WAV, OGG Vorbis, FLAC, M4A (AAC), and Opus." },
         { question: "Can I convert MP4 to audio?", answer: "Yes - upload an MP4 file and select your desired audio format. The video stream is stripped automatically." },
         { question: "Is FLAC lossless?", answer: "Yes, FLAC is a lossless format. Converting lossy MP3 to FLAC won't recover quality lost during MP3 compression, but it won't degrade further." },
+        { question: "Can I convert Spotify downloads to MP3?", answer: "No. Spotify downloads are encrypted for playback inside the Spotify app only, so no converter can turn them into MP3 files. This converter works on audio files you own, between MP3, WAV, OGG, FLAC, M4A, and Opus. If you want to know when a year of Spotify listening becomes a recap, see our blog guide When Is Spotify Wrapped 2026?" },
       ]}
     >
       <AudioConverterClient />
