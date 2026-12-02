@@ -102,17 +102,17 @@ export const generalTools: GeneralTool[] = [
     hub: "/text-tools",
     title: "Case Converter - UPPER, lower, camelCase, snake_case | BeYourTools",
     metaDescription:
-      "Free case converter: UPPER CASE, lower case, Title Case, camelCase, snake_case, kebab-case, aLtErNaTiNg and InVeRsE. Instant, in your browser.",
+      "Free case converter: 16 styles including UPPER CASE, lower case, Title Case, camelCase, snake_case, kebab-case, CONSTANT_CASE, dot.case, path/case, Train-Case, aLtErNaTiNg and InVeRsE. Instant, in your browser.",
     tagline:
       "ACCIDENTALLY WROTE IN CAPS? Turn any text into the case you actually need - from code identifiers to proper headlines.",
     keywords: ["case converter", "upper to lower case", "camelcase converter", "snake case converter", "title case converter", "text case changer"],
     howTo: [
       { title: "Paste your text", text: "Drop in the text you want to transform." },
-      { title: "Pick a case", text: "Choose from UPPER, lower, Title, Sentence, camelCase, PascalCase, snake_case, kebab-case, aLtErNaTiNg or InVeRsE." },
+      { title: "Pick a case", text: "Choose from UPPER, lower, Title, Sentence, Capitalized, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case, path/case, Train-Case, aLtErNaTiNg, InVeRsE or rAnDoM cAsE." },
       { title: "Copy the result", text: "The converted text appears instantly - copy it with one click." },
     ],
     features: [
-      "10 case styles including code conventions",
+      "16 case styles including code conventions",
       "camelCase, PascalCase, snake_case, kebab-case",
       "Sentence and Title case for prose",
       "Instant conversion as you type",
@@ -120,9 +120,12 @@ export const generalTools: GeneralTool[] = [
     ],
     faqs: [
       { question: "What's the difference between camelCase and PascalCase?", answer: "camelCase starts lowercase (myVariableName) and is common in JavaScript; PascalCase starts uppercase (MyClassName) and is common for class names. snake_case (my_variable) is typical in Python, kebab-case (my-variable) in URLs and CSS." },
-      { question: "How does Title Case handle small words?", answer: "Our Title Case capitalizes every word except short articles, prepositions and conjunctions (a, an, the, and, of, in…), following standard headline style." },
+      { question: "How does Title Case handle small words?", answer: "Our Title Case capitalizes every word except short articles, prepositions and conjunctions (a, an, the, and, but, or, for, nor, on, at, to, from, by, of, in, vs), following standard headline style." },
       { question: "What do aLtErNaTiNg and InVeRsE do?", answer: "aLtErNaTiNg alternates lowercase/uppercase per letter for that mocking-spongebob meme style. InVeRsE flips the case of every letter: 'Hello' becomes 'hELLO' - handy for fixing text typed with Caps Lock on." },
       { question: "Does it work on large documents?", answer: "Yes - conversion is a simple local string operation, so even very long texts convert instantly." },
+      { question: "How many case styles does the converter offer?", answer: "16. Alongside UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case, it also offers Capitalized Case, CONSTANT_CASE, dot.case, path/case, Train-Case, aLtErNaTiNg, InVeRsE, and rAnDoM cAsE. For example, hello world becomes HELLO_WORLD in CONSTANT_CASE, hello.world in dot.case, hello/world in path/case, Hello-World in Train-Case, and Hello World in Capitalized Case. The Every style at a glance section below the result shows all 16 on your own text, each with its own copy button." },
+      { question: "Does Sentence case keep names and acronyms capitalized?", answer: "No. Sentence case lowercases every letter except the first letter of each sentence, so names and acronyms lose their capitals. For example, the Eiffel Tower is in Paris. NASA launched a rocket becomes The eiffel tower is in paris. Nasa launched a rocket. Title Case does the same kind of folding: it lowercases each word first and then capitalizes it, so NASA becomes Nasa. If your text has names, acronyms, or brand spellings such as iPhone, check the result and fix those words by hand after converting." },
+      { question: "What does Remove extra spaces do, and how do I re-roll rAnDoM cAsE?", answer: "Remove extra spaces cleans the text before converting: it collapses runs of spaces and tabs to a single space, trims every line, and drops empty lines. For example, pasting hello, three spaces, world, then a blank line, then spaced out gives hello world on the first line and spaced out on the second, with the blank line gone. Random case gives each letter an independent 50-50 chance of upper or lower case, so a 10 letter word has 1,024 possible mixes. Press Shuffle random case to re-roll a fresh mix." },
     ],
     related: ["word-counter", "url-encoder-decoder", "lorem-ipsum-generator", "base64"],
   },
@@ -505,6 +508,9 @@ export const generalTools: GeneralTool[] = [
       { question: "What day of the week was I born?", answer: "Enter your birth date and the tool shows it - a fun one for birthday trivia and party planning." },
       { question: "Can I calculate age at a specific date?", answer: "Yes - set a custom 'as of' date to find someone's age on a past or future date, useful for eligibility cutoffs and anniversaries." },
       { question: "Why does the next-birthday countdown matter?", answer: "It doesn't, really - but it's satisfying to watch. The countdown ticks live down to your next birthday." },
+      { question: "What is my age in decimal years?", answer: "Your decimal age is your total days lived divided by 365.2425, the average length of a Gregorian year, shown to two decimal places. For example, someone born on January 1, 2000 is 26.92 years old on December 2, 2026, after living 9,832 days. It is the same age as the years, months, and days figure, written as one number, which is handy for forms and spreadsheets that ask for age as a decimal." },
+      { question: "What zodiac sign, Chinese zodiac, and birthstone does the tool show?", answer: "Your Western zodiac sign comes from your birth month and day: Aries starts March 21, Taurus April 20, Gemini May 21, Cancer June 21, Leo July 23, Virgo August 23, Libra September 23, Scorpio October 23, Sagittarius November 22, Capricorn December 22, Aquarius January 20, and Pisces February 19. Your Chinese zodiac animal comes from your birth year: 2024 was the Year of the Dragon, so 2000 is also Dragon and 1997 is Ox. Your birthstone comes from your birth month: January is Garnet and December is Turquoise, for example. Someone born on January 1, 2000 is a Capricorn, a Dragon, with Garnet as the birthstone. One caution: the Chinese animal is worked out from the birth year alone, so a January or February birthday near Chinese New Year can fall under the previous animal." },
+      { question: "What are my half-birthday and my 10,000th day?", answer: "Your half-birthday is your birth date plus six months, celebrated every year. Your 10,000th day is your birth date plus 10,000 days, which lands at about 27.38 years old. For example, someone born on January 1, 2000 has a half-birthday on July 1, 2000 and reaches the 10,000th day on Wednesday, May 19, 2027, which is 168 days after December 2, 2026. The tool also shows how many leap days you have lived: 7 for that same birth date." },
     ],
     related: ["bmi-calculator", "percentage-calculator", "timestamp-converter"],
   },
@@ -666,14 +672,14 @@ export const generalTools: GeneralTool[] = [
     slug: "stopwatch",
     name: "Stopwatch",
     description:
-      "Free online stopwatch with millisecond precision, lap times, plus a countdown timer mode.",
+      "Free online stopwatch with millisecond display, lap times, plus a countdown timer mode.",
     category: "Calculators",
     hub: "/calculators",
     title: "Stopwatch & Countdown Timer - Free Online | BeYourTools",
     metaDescription:
-      "Free online stopwatch with millisecond precision and lap times, plus a countdown timer with an alarm. Runs in your browser - no sign-up.",
+      "Free online stopwatch with millisecond display and lap times, plus a countdown timer with an alarm. Runs in your browser - no sign-up.",
     tagline:
-      "Time workouts, speeches or dinner with millisecond precision. Lap splits, a countdown mode, and zero downloads.",
+      "Time workouts, speeches or dinner with millisecond display. Lap splits, a countdown mode, and zero downloads.",
     keywords: [
       "stopwatch",
       "online stopwatch",
@@ -684,12 +690,12 @@ export const generalTools: GeneralTool[] = [
     ],
     howTo: [
       { title: "Choose a mode", text: "Pick Stopwatch to count up, or Timer to count down from a set time." },
-      { title: "Start timing", text: "Hit start - the display updates every few milliseconds." },
+      { title: "Start timing", text: "Hit start - the display updates about 30 times a second." },
       { title: "Record laps", text: "In stopwatch mode, press Lap to capture splits with per-lap deltas." },
       { title: "Reset when done", text: "Stop and reset to clear the display and the lap list." },
     ],
     features: [
-      "Millisecond-precision display",
+      "Millisecond display",
       "Lap times with per-lap deltas",
       "Countdown timer with sound alert",
       "Keyboard shortcuts (space to start/stop)",
@@ -700,7 +706,7 @@ export const generalTools: GeneralTool[] = [
       {
         question: "How accurate is the stopwatch?",
         answer:
-          "The display updates roughly every 10 milliseconds, and elapsed time is measured against the system clock, so pausing, switching tabs, or a busy browser does not skew the result. It is accurate enough for workouts, cooking and presentations, though not for certified sports timing.",
+          "The display updates roughly every 31 milliseconds, and elapsed time is measured against the system clock, so pausing, switching tabs, or a busy browser does not skew the result. It is accurate enough for workouts, cooking and presentations, though not for certified sports timing.",
       },
       {
         question: "What is the difference between lap and split times?",
@@ -716,6 +722,21 @@ export const generalTools: GeneralTool[] = [
         question: "Will it keep running if I switch tabs?",
         answer:
           "Yes. Time is calculated from the system clock rather than counting ticks, so switching tabs or minimizing the window does not affect accuracy.",
+      },
+      {
+        question: "Can I download my lap times as a CSV?",
+        answer:
+          "Yes. Press Download laps CSV to save a file named stopwatch-laps.csv with one row per lap: the lap number, the lap time, and the total elapsed time. The header row reads Lap, Lap time, Total. Copy laps gives the same table as tab-separated text, ready to paste into a spreadsheet. The tool shows your average lap as soon as you have one lap, and adds the fastest and slowest laps once you have two or more. For example, laps of 60, 62, and 58 seconds average exactly 60 seconds, shown as 01:00.000.",
+      },
+      {
+        question: "What countdown presets are there, and how long can a countdown run?",
+        answer:
+          "The Quick set buttons give you 1 minute, 5 minutes, 10 minutes, and 25 minutes for Pomodoro. The countdown starts at 5 minutes by default, and you can also type your own hours, minutes, and seconds, up to 99 hours, 59 minutes, and 59 seconds. The 25 minute Pomodoro button is a single 25 minute countdown: it does not run a break afterwards and does not repeat on its own.",
+      },
+      {
+        question: "What keyboard shortcuts work, and can I use fullscreen?",
+        answer:
+          "Space starts and pauses, L records a lap in stopwatch mode, R resets, and F switches the timer card to fullscreen. Press Escape to leave fullscreen. Shortcuts are ignored while you are typing in a field, so they never fire while you set a countdown time. While the timer runs, the live time also shows in the browser tab title, so you can see it with the tab in the background.",
       },
     ],
     related: ["age-calculator", "percentage-calculator", "bmi-calculator"],
