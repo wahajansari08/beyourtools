@@ -82,7 +82,7 @@ export const batch9: BlogPost[] = [
 <p>When you process a PDF with a free browser tool like BeYourTools, your file never leaves your device. With Acrobat Online and many third-party tools, files are uploaded to a server. For sensitive legal, financial, or personal documents, the local processing approach is meaningfully safer.</p>
 
 <h2>When to pay for Acrobat</h2>
-<p>If you regularly edit text directly inside PDFs, create complex forms, handle large volumes of scanned documents needing OCR, or need PDF/A compliance for archiving, the cost is justified. For everyone else, free tools cover the workload.</p>
+<p>If you regularly edit text directly inside PDFs, create complex forms, handle large volumes of scanned documents needing OCR, or need PDF/A compliance for archiving, the cost is justified. For everyone else, free tools cover the workload. If you want the free tools compared against each other rather than against Acrobat, our guide to the <a href=\"/blog/best-free-pdf-tools-2026\">best free PDF tools in 2026</a> compares PDF24, Sejda, iLovePDF, Smallpdf, and PDF Candy head to head, with BeYourTools as the private option.</p>
 
 <section class="faq">
 <h2>Frequently Asked Questions</h2>
