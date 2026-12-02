@@ -30,6 +30,10 @@ export default function LimitedTool() {
   const name = def?.name ?? "This tool";
   const reason = REASONS[slug] ?? "This conversion requires server-side processing.";
   const alts = ALTERNATIVES[slug] ?? [];
+  // PDF to Text / PDF to JSON is a real fallback only when the input is a PDF.
+  // Office-input pages (word-to-pdf, excel-to-pdf, powerpoint-to-pdf) take
+  // .doc/.xls/.ppt files, so the suggestion would be wrong there.
+  const showTextFallback = ["pdf-to-word", "pdf-to-excel", "pdf-to-powerpoint"].includes(slug);
 
   return (
     <div className="space-y-4">
@@ -74,6 +78,7 @@ export default function LimitedTool() {
       )}
 
       {/* What we CAN do */}
+      {showTextFallback && (
       <div className="rounded-lg border p-5" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-surface)" }}>
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-subtle)" }}>
           What you can do here instead
@@ -84,6 +89,7 @@ export default function LimitedTool() {
           plain text content from your PDF entirely in the browser - no upload needed.
         </p>
       </div>
+      )}
     </div>
   );
 }

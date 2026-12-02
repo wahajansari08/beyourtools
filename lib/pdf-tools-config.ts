@@ -98,6 +98,11 @@ export const pdfTools: PdfToolDef[] = [
     accept: ".pdf,application/pdf",
     inputLabel: "PDF File",
     icon: "📝",
+    faqs: [
+      { question: "Can I convert a PDF to Word on this page?", answer: "No. This page does not convert files. Turning a PDF into an editable Word document means rebuilding paragraphs, tables, and fonts from fixed positions on the page, and that layout reconstruction needs server-side processing a browser page cannot run reliably. Use one of the free tools linked on this page instead: Adobe Acrobat Online or Smallpdf. Our guide How to Convert PDF to Word (and Word to PDF) for Free walks through each method, including what to do with a scanned PDF." },
+      { question: "Which free method should I try first?", answer: "Try Adobe Acrobat Online first. It runs in your browser with no install and handles text PDFs well, and the link is on this page. Smallpdf is the second free option linked here and works the same way in a browser. Both have free limits, so check the current limits before uploading a large file, and keep the original PDF until you have proofread the Word file, because no converter rebuilds a layout perfectly." },
+      { question: "What can I do on this site if I only need the words?", answer: "Use our PDF to Text tool to pull the plain text out of the PDF, or PDF to JSON to get the text with the document structure. Both run entirely in your browser with no upload, and both are enough when you need to quote, search, or paste the words and the formatting does not matter. If the PDF is a scan with no text layer, extract nothing here first: run OCR through a method that includes it, as explained in our guide How to Convert PDF to Word (and Word to PDF) for Free." },
+    ],
   },
   {
     slug: "word-to-pdf",
@@ -108,6 +113,11 @@ export const pdfTools: PdfToolDef[] = [
     accept: ".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     inputLabel: "Word Document",
     icon: "📄",
+    faqs: [
+      { question: "Can I convert a Word file to PDF on this page?", answer: "No. This page does not convert files. Turning a Word document into a PDF means rendering it exactly as it would print, with fonts, page breaks, and layout resolved, and that needs OS-level document rendering a browser page cannot do reliably. Use one of the free methods linked on this page instead: LibreOffice, which is free for desktop, or Microsoft Word with File, then Export." },
+      { question: "Which free method keeps my formatting?", answer: "LibreOffice Writer is the most faithful free option: open the .docx file, check the print preview and page breaks, then choose File, then Export as PDF. It runs entirely offline and keeps most formatting. Microsoft Word itself is exact if you have it. Either way, check the preview before downloading, because page breaks and fonts are the usual things that shift." },
+      { question: "Do I need Microsoft Word to convert to PDF?", answer: "No. LibreOffice Writer is free, runs offline on Windows, Mac, and Linux, and opens .docx files and exports them as PDF with no account and no upload. If your file is an old .doc, open it in LibreOffice or Word and save it as .docx first, because some converters only accept the newer format." },
+    ],
   },
   {
     slug: "pdf-to-excel",

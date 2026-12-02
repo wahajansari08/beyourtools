@@ -75,7 +75,7 @@ export default async function Page({ params }: Props) {
     {
       question: `How does the ${toolName} tool work?`,
       answer: def.engine === "limited"
-        ? `${toolName} evaluates your document format and explains the best local conversion approach or recommends free desktop software for high-fidelity conversion.`
+        ? `${toolName} does not run the conversion in your browser. This page explains why the conversion needs server-side processing and links to the free tools that can do it.`
         : `Select or drop your ${toolInputLabel.toLowerCase()} into the tool. Processing takes place directly inside your browser using client-side JavaScript, and your processed file is ready for download immediately.`,
     },
     {
