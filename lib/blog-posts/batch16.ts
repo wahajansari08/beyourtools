@@ -78,6 +78,8 @@ export const batch16: BlogPost[] = [
 <dd>Any platform that converts PNG to JPG fills transparent pixels with a solid colour, often white or black, because JPG has no transparency. Flatten the logo yourself onto a background colour that matches the post before uploading, instead of letting the platform choose. If the platform keeps PNG, transparency survives, but check the preview, since a transparent logo over a dark feed background can disappear.</dd>
 <dt>Is it better to upload one image to every platform?</dt>
 <dd>No. Each platform has a different aspect ratio and display size, so one file gets cropped or stretched differently everywhere. Export a separate version for each placement from the same master file: 1080 by 1350 for Instagram portrait, 1200 by 630 for a Facebook or LinkedIn link preview, and 1600 by 900 for X. It takes a few extra minutes and it is the single biggest quality improvement most accounts can make.</dd>
+<dt>What is an OG image, and how do I preview my link card?</dt>
+<dd>An OG image is the picture shown on your link card when someone shares your page, set by the og:image meta tag, and the size that works almost everywhere is 1200 by 630 pixels as a JPG. Preview it with Facebook's Sharing Debugger, LinkedIn's Post Inspector, or the X post composer, since X removed its Card Validator preview in 2022. Our guide to <a href="/blog/what-is-an-og-image">what an OG image is and how to preview your link card</a> covers the tags, the per-platform sizes, and the nine mistakes that break link previews.</dd>
 </dl>
 </section>`,
   },

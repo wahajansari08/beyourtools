@@ -2593,6 +2593,18 @@
       {
         "question": "Can I change where a QR code points after I print it?",
         "answer": "No. A QR code is static: the destination is baked into the pattern when it is generated, and the code cannot be edited afterwards. If you may need to change the destination later, point the code at a short link you control, such as a page on your own site, and change where that link redirects. Otherwise, generate a new code and reprint it. The same rule applies to Wi-Fi codes, which contain the password in plain text, so a changed password needs a new code too."
+      },
+      {
+        "question": "What happens if I type a web address without https://?",
+        "answer": "The tool adds https:// for you, so example.com becomes https://example.com in the code. It does not check that the address exists or fix a typing mistake, so test-scan the code with your phone before you print it."
+      },
+      {
+        "question": "What does a vCard QR code put on the phone?",
+        "answer": "It builds a vCard 3.0 contact with the fields you fill in: name, phone, email, company, website, and address. Empty fields are left out of the code, and you must enter at least a first or last name. Scanning it opens the phone's add-contact screen with those details filled in."
+      },
+      {
+        "question": "What does an event QR code do, and what time does it use?",
+        "answer": "It builds a calendar event with the title, start, end, location, and description you enter; only the title and start are required. The time is written exactly as you typed it, with no time zone attached, so a guest in another time zone sees the same clock time. Scanning it offers to add the event to the phone calendar."
       }
     ]
   },
@@ -2617,6 +2629,18 @@
      {
       "question": "What happens after a code is scanned?",
       "answer": "Scanning stops as soon as a code is read, and the decoded text appears in a result box with Copy and, when the content is a web link, Open URL buttons. Tap Scan again to read another code. The scanner reads one code at a time, so point it at a single code and keep the whole code inside the frame."
+     },
+     {
+      "question": "Can I scan a QR code from a screenshot on the same device?",
+      "answer": "Yes. Use the Upload QR image box on the same page and pick the screenshot or photo; it is decoded the same way as a camera scan, without the camera. Any image file your browser can open works, including JPG, PNG, and WebP. There is no paste option on this page, so save the screenshot as a file first if you copied it."
+     },
+     {
+      "question": "Is it safe to open a link from a scanned code?",
+      "answer": "The scanner never opens anything by itself. After a scan it shows the decoded text in a result box, and the Open URL button appears only when the content is a web link starting with http:// or https://. WiFi codes, contacts, and plain text show no Open button at all. Read the address first and only tap Open when you recognise the domain."
+     },
+     {
+      "question": "Does the scanner keep a history of my scans?",
+      "answer": "No. Each scan is shown once in the result box and cleared when you tap Scan again or leave the page; nothing is saved on the device and nothing is sent to a server. The camera is released as soon as a code is read or you press Stop Scanning, so no other tab or app is blocked from using it afterwards."
      }
     ]
   },
@@ -2655,6 +2679,18 @@
      {
       "question": "Which phones can scan a Wi-Fi QR code?",
       "answer": "The iPhone camera app (iOS 11 and later) and most Android cameras show a join prompt when pointed at the code: tap it and the phone joins without typing the password. For an open network, choose None (open network) and no password field is needed. Print the code at least 2 cm across for close-range scanning, and larger if guests will scan it from across a room."
+     },
+     {
+      "question": "What if my network has no password?",
+      "answer": "Choose None (open network) as the security type and the password field disappears, because no password is needed. If you leave the password blank with WPA or WEP selected, the tool stops with the message Please enter the WiFi password. The code for an open network still works the same way: guests scan it and join without typing anything."
+     },
+     {
+      "question": "What exactly is stored inside the WiFi QR code?",
+      "answer": "A short text string in the WIFI: format, for example WIFI:T:WPA;S:MyNetwork;P:MyPassword;H:false;;. After you generate the code, the page shows this exact string under WiFi payload with a Copy button, so you can check it before printing. Network names and passwords with a semicolon, colon, comma, double quote, or backslash are escaped with a backslash so the phone reads them correctly."
+     },
+     {
+      "question": "Can I make the WiFi code bigger for a poster?",
+      "answer": "This page always renders the code at 256 px with error correction level M and no size controls. For print, download the SVG, which scales to any size without blurring. If you want a large PNG instead, use the main QR Code Generator page: pick WiFi as the content type, enter the same details, and use the print-size PNG download at 1024 or 2048 px."
      }
     ]
   },
@@ -2674,6 +2710,18 @@
      {
       "question": "How large should I print a barcode?",
       "answer": "Print at 100 percent scale and test-scan a sample before printing a batch. Keep the quiet zone, the blank margin on both sides, clear: the margin slider runs from 0 to 40 px with 10 px as the default, and bar width runs from 1 to 4 px. Narrow bars print smaller but need a sharper printer and a closer scan, so use wider bars for warehouse labels and smaller ones only for clean retail printing."
+     },
+     {
+      "question": "Which barcode format should I pick?",
+      "answer": "Use EAN-13 for products sold in shops outside North America and UPC-A for the US and Canada, both need a number licensed from GS1. Use ITF-14 for outer cartons and shipping cases. Use Code 128 for your own stock, assets, serial numbers, and tickets: it holds any printable ASCII text and needs no registration. Use Code 39 for legacy asset tags, Codabar for library and blood bank labels, and MSI for digits-only inventory codes."
+     },
+     {
+      "question": "What happens if I type the wrong characters for a format?",
+      "answer": "The tool shows an error instead of drawing a bad barcode. EAN-13, EAN-8, UPC-A, ITF-14, and MSI take digits only; Code 39 takes A to Z, 0 to 9, space, and minus, dot, dollar, slash, plus, and percent; Codabar must start and end with A, B, C, or D. Code 128 takes any printable ASCII text, including letters."
+     },
+     {
+      "question": "Can I hide the number printed under the bars?",
+      "answer": "Yes. Untick Show value text in the Customize barcode section and the bars draw with no text underneath. The font size slider runs from 8 to 24 px with 14 px as the default, and it is disabled while the text is hidden. Bar width runs from 1 to 4 px and height from 40 to 200 px, so widen the bars rather than the text when a code will be scanned from further away."
      }
     ]
   },
@@ -2698,6 +2746,18 @@
       {
         "question": "The camera will not read my barcode. What should I try?",
         "answer": "Hold the code steady and fill the frame with it, in good light, with the whole barcode visible and no glare. The scanner starts with the rear camera on phones and offers a camera switcher when the device has more than one camera. If it still will not read, take a sharp close photo and upload it: the upload route decodes the same image file the camera sees."
+      },
+      {
+        "question": "Does the scanner tell me the product name or price?",
+        "answer": "No. A barcode only holds a number or short text, so the result box shows the decoded value and the format that was found, for example EAN-13, and nothing else. It does not look the number up in any product database. To find what a retail code belongs to, copy the number and search it on Google or in the shop's own catalogue."
+      },
+      {
+        "question": "Can I scan several barcodes in a row and keep a list?",
+        "answer": "No. The camera stops after the first barcode it reads and shows that one result, so scan one code at a time and tap Scan again for the next. There is no scan list, no history, and no CSV download on this page. If you need a list, copy each value into a spreadsheet as you go."
+      },
+      {
+        "question": "Which image files can I upload to scan a barcode?",
+        "answer": "Any image your browser can open, including JPG, PNG, and WebP photos or screenshots. Pick the file in the Upload barcode image box and it is decoded the same way as a camera scan. If the page says No barcode detected in this image, the code is probably cropped, blurry, or too small in the photo: take a closer, sharper photo with the whole barcode flat and well lit, then upload that instead."
       }
     ]
   },

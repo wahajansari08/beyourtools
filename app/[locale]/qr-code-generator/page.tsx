@@ -13,7 +13,7 @@ const __enMetadata: Metadata = {
   description:
     "Create free QR codes for URLs, WiFi, email, and contacts. Customize colors and error correction. Download as PNG or SVG.",
   keywords:
-    "QR code generator, free QR code, create QR code, WiFi QR code, vCard QR code, URL QR code, custom QR code",
+    "QR code generator, free QR code, create QR code, WiFi QR code, vCard QR code, URL QR code, custom QR code, event QR code",
   alternates: { canonical: `${SITE.url}/qr-code-generator` },
   openGraph: {
     type: "website",
@@ -41,7 +41,7 @@ export default async function QRCodeGeneratorPage() {
   ]),
   softwareApplicationSchema({
     name: "QR Code Generator",
-    description: "Free browser-based QR code generator supporting URLs, text, WiFi, email, phone, vCard and location.",
+    description: "Free browser-based QR code generator supporting URLs, text, WiFi, email, phone, vCard, location, and calendar events.",
     url: canonical("/qr-code-generator"),
     category: "UtilitiesApplication",
   }),
@@ -49,7 +49,7 @@ export default async function QRCodeGeneratorPage() {
     name: "How to generate a QR code",
     description: "Steps to create a free QR code using BeYourTools.",
     steps: [
-      { name: "Choose content type", text: "Select the type of content: URL, Text, WiFi, Email, Phone, SMS, vCard, or Location." },
+      { name: "Choose content type", text: "Select the type of content: URL, Text, WiFi, Email, Phone, SMS, vCard, Location, or Event." },
       { name: "Enter your data", text: "Fill in the required fields for your chosen content type." },
       { name: "Customize (optional)", text: "Adjust size, colors, margin, and error correction level." },
       { name: "Generate", text: 'Click "Generate QR Code" to create your QR code instantly.' },
@@ -79,7 +79,7 @@ export default async function QRCodeGeneratorPage() {
           </p>
           <h1 className="font-display text-2xl font-semibold sm:text-3xl" style={{ color: "var(--text-primary)" }}>{tName}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Create free QR codes for URLs, text, WiFi credentials, email, phone, SMS, vCards, and GPS locations.
+            Create free QR codes for URLs, text, WiFi credentials, email, phone, SMS, vCards, GPS locations, and calendar events.
             Customize colors and download as PNG or SVG - everything happens in your browser.
           </p>
         </div>
@@ -106,7 +106,7 @@ export default async function QRCodeGeneratorPage() {
           <h2 className="mb-3 font-display text-lg font-semibold" style={{ color: "var(--text-primary)" }}>QR Code Generator Features</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              ["8 content types", "URL, Text, Email, Phone, SMS, WiFi, vCard, Location"],
+              ["9 content types", "URL, Text, Email, Phone, SMS, WiFi, vCard, Location, Event"],
               ["Custom colors", "Set foreground and background colors freely"],
               ["Adjustable size", "128 px to 1024 px output"],
               ["Error correction", "L / M / Q / H levels"],

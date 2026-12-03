@@ -66,7 +66,7 @@ export const batch20: BlogPost[] = [
 <p>If your site is WordPress or another CMS, you may not write this markup by hand. The conversion plugin usually rewrites image tags for you, either by replacing URLs or by serving WebP through server rewrite rules when the browser says it accepts WebP. Server rewrite rules need a Vary: Accept header so a cache does not serve a WebP file to a browser that asked for JPEG. Test the live page in an old browser or with WebP disabled and confirm the JPEG appears, because a plugin that only works for modern browsers has not actually added a fallback.</p>
 
 <h2>Step 5: which images to leave alone</h2>
-<p>Not every image should become WebP. The decision table below is the part most migration guides skip, and it is the part that prevents the embarrassing failures: a logo that turns black on a dark background, a sharing preview that shows nothing, an email with broken images.</p>
+<p>Not every image should become WebP. The decision table below is the part most migration guides skip, and it is the part that prevents the embarrassing failures: a logo that turns black on a dark background, a sharing preview that shows nothing, an email with broken images. The social sharing image row is the one that matters most for link cards, and our guide to <a href="/blog/what-is-an-og-image">what an OG image is and how to preview your link card</a> covers the size, the tags, and the preview tools for it.</p>
 <table>
 <tr><th>Image</th><th>Decision</th><th>Reason</th></tr>
 <tr><td>Social sharing image (og:image)</td><td>Keep JPEG or PNG</td><td>Social platforms fetch this image themselves and do not all handle WebP reliably; keep it a 1200 by 630 JPEG</td></tr>
