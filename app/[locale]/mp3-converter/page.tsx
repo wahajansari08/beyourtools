@@ -39,6 +39,9 @@ export default function Mp3ConverterPage() {
         { question: "Which bitrate should I choose?", answer: "192 kbps is a good balance of quality and file size. Use 320 kbps for best quality, or 128 kbps to reduce file size." },
         { question: "Is my audio uploaded anywhere?", answer: "No. All conversion runs entirely in your browser. Your files never leave your device." },
         { question: "Why does conversion take a moment?", answer: "The first conversion of your session takes a little longer as the tool loads. Subsequent conversions are faster." },
+        { question: "Does converting an MP3 to MP3 lose quality?", answer: "Yes, slightly. Every conversion re-encodes the audio with the libmp3lame encoder at the bitrate you pick, even when the input is already an MP3, so a second encode throws away a little more detail. If the file is already an MP3 at a bitrate you are happy with, keep the original; if you must convert, pick 320 kbps to lose the least." },
+        { question: "How big will the MP3 be?", answer: "Bitrate times length divided by 8. A 3-minute song comes out at about 1.4 MB at 64 kbps, 2.8 MB at 128 kbps, 4.1 MB at 192 kbps and 6.9 MB at 320 kbps. A 10-minute recording at the default 192 kbps is about 13.7 MB." },
+        { question: "Which files can I convert, and what is the output called?", answer: "The upload accepts MP3, WAV, M4A, AAC, FLAC, OGG, Opus, WMA, MP4 and WebM. Video files have their audio extracted and the picture dropped. The result keeps your original file name with a .mp3 extension, so recording.wav becomes recording.mp3." },
       ]}
     >
       <Mp3ConverterClient />
