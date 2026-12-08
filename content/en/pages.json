@@ -102,6 +102,18 @@
       {
         "question": "Do I need to install anything?",
         "answer": "No installation required. The tools run directly in your browser on desktop and mobile."
+      },
+      {
+        "question": "Which audio tool should I start with?",
+        "answer": "It depends on the job. Use the Audio Converter to change formats, the MP3 Cutter or Audio Cutter to trim a section, the MP3 Compressor or Audio Compressor to shrink a file, the MP3 Merger or Audio Joiner to combine files, and the Audio Recorder to record something new. Every tool runs in your browser with no upload, so you can try one and move to the next without signing up for anything."
+      },
+      {
+        "question": "What is the difference between the MP3 Merger and the Audio Joiner?",
+        "answer": "The MP3 Merger takes MP3 files only and re-encodes them into one MP3 at 192 kbps, joining them end to end with no pause or crossfade. The Audio Joiner accepts audio in any supported format and lets you choose the output: MP3 at 192 kbps, uncompressed WAV, or OGG. Pick the Merger for a quick MP3-only join, and the Joiner when your files are mixed formats or you want WAV or OGG out."
+      },
+      {
+        "question": "Can I make my own guided meditation with these tools?",
+        "answer": "Yes. Record yourself reading a script with the Audio Recorder, then convert the recording to MP3 with the Audio Converter if the player you use needs that format. Time the sit itself with the Pomodoro Timer or the Stopwatch on this site. Our blog guide How a Meditation Timer Works explains interval bells, ambient sounds and streaks, and how each of these tools fits a sit."
       }
     ]
   },
