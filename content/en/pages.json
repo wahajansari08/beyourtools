@@ -62,6 +62,18 @@
       {
         "question": "Is it safe to use online PDF tools?",
         "answer": "With BeYourTools, your PDF files never leave your device. All processing happens locally in your browser - nothing is uploaded to any server."
+      },
+      {
+        "question": "Can I convert a PDF table to Excel on this site?",
+        "answer": "No. Pulling a table out of a PDF needs layout analysis that browsers cannot run, so this page explains the limit and points to the free tools that do the job: Excel Get Data From PDF on Windows, Adobe Acrobat Online, or iLovePDF. Our blog guide How to Convert a PDF File to Excel Tables walks through all four methods, the OCR route for scans, and the checksum to run afterwards."
+      },
+      {
+        "question": "How do I convert a scanned PDF to Excel?",
+        "answer": "Run OCR first, because a scanned PDF is a picture with no text layer to convert. Adobe Scan can turn a paper sheet into a searchable PDF, Google Drive can open a PDF with Google Docs and run OCR on it, and Excel can read a screenshot of a table with Data, then From Picture. Once the text exists, convert it with any method in our blog guide How to Convert a PDF File to Excel Tables, and proofread every flagged cell."
+      },
+      {
+        "question": "Which PDF tool should I use first for a spreadsheet job?",
+        "answer": "Start by cutting the file down to the pages you need with Split PDF, so the converter only sees the table pages. If you only need the words, use PDF to Text. For a quick one-row-per-page excerpt, use PDF to CSV. If the file is a heavy scan, shrink it first with PDF Compressor before uploading it to a converter with a size limit. The conversion itself needs Excel Get Data From PDF, Adobe Acrobat Online, or iLovePDF, as explained in our blog guide How to Convert a PDF File to Excel Tables."
       }
     ]
   },
@@ -80,6 +92,18 @@
       {
         "question": "Which tools are the fastest?",
         "answer": "The thumbnail generator and frame extractor capture frames directly from the video preview - they are nearly instant. Conversion, compression, and editing tools take a little longer depending on file size."
+      },
+      {
+        "question": "How do I extract audio from a video?",
+        "answer": "Use the MP4 to MP3 tool: upload the video, pick a bitrate from 96 to 320 kbps, and download the MP3. The tool extracts the audio track and discards the video, so the file is much smaller than the original. It runs entirely in your browser, and the video preview lets you check the right file before converting."
+      },
+      {
+        "question": "Which format should I convert my video to?",
+        "answer": "MP4 in most cases, because it plays on almost every phone, browser, and editor. The Video Converter accepts MP4, MOV, MKV, WebM, AVI, and M4V and outputs MP4. Use WebM only when the video is for a web page and you want the smaller file size, and keep the original file until you have checked the converted one plays."
+      },
+      {
+        "question": "Will compressing a video change its format?",
+        "answer": "Yes. The Video Compressor always outputs MP4, even if the input is MOV or WebM, so a compressed MOV comes back as an MP4 file. That is usually what you want, because MP4 plays almost everywhere, but keep the original if you need the source format for editing later."
       }
     ]
   },
