@@ -14,6 +14,18 @@
       {
         "question": "What is JSONPath?",
         "answer": "JSONPath is a query language for JSON, like XPath for XML. Use our JSONPath Tester to run expressions like $.users[*].email against any JSON document."
+      },
+      {
+        "question": "Which JSON tool should I start with?",
+        "answer": "Start with the JSON Formatter if the data is hard to read, and the JSON Validator if something is failing to parse. Once the JSON is clean, the converters on this page turn it into CSV, YAML, XML, SQL, Excel, TypeScript, or Python, and the diff and JSONPath tools help you compare two payloads or pull one value out of a large file."
+      },
+      {
+        "question": "Can I convert JSON to a spreadsheet or a database table?",
+        "answer": "Yes. JSON to CSV and JSON to Excel flatten records into rows and columns for a spreadsheet, and JSON to SQL generates CREATE TABLE and INSERT statements you can run in a database. Nested objects are flattened with dot notation, so check the column names after converting deeply nested data."
+      },
+      {
+        "question": "Is it safe to paste API responses or config files here?",
+        "answer": "The tools on this page run in your browser, so pasted JSON is not uploaded to a server. That makes them suitable for API responses and config files you would not paste into a server-side tool. Still remove live secrets such as API keys and tokens before sharing a payload with anyone, because the risk there is the sharing, not the formatting."
       }
     ]
   },
@@ -182,6 +194,18 @@
       {
         "question": "Which finance topics are covered?",
         "answer": "Business Finance (margins, markup, break-even), Salary & Income (hourly/salary conversions, overtime, paycheck), Loans (monthly payments, amortization), Debt & Credit (snowball, avalanche, credit card payoff), Savings & Interest (APY, APR, compound savings), Tax & Pricing (sales tax, discounts), and Marketing & ROI (ROI, ROAS, revenue growth)."
+      },
+      {
+        "question": "Which calculator should I use for a loan?",
+        "answer": "Use the Loan Payment Calculator for the monthly payment on a new loan, the Loan Interest Calculator to see total interest over the full term, and the Extra Payment Loan Calculator to see how much an extra monthly amount saves. If you already have a loan and a target payoff date, the Loan Payoff Calculator works backwards from the date to the payment you need."
+      },
+      {
+        "question": "What is the difference between margin and markup?",
+        "answer": "Margin is profit as a share of the selling price, and markup is profit as a share of the cost. A product that costs 60 and sells for 100 has a 40 percent margin and a 66.7 percent markup. The Profit Margin and Markup calculators on this page convert between the two, which matters because pricing with markup while reporting margin understates how much room you really have."
+      },
+      {
+        "question": "Do these calculators account for tax?",
+        "answer": "Only where the tool says so. Salary and paycheck calculators estimate take-home pay with the deductions you enter, and the sales tax calculators add or remove tax from a price. Loan, savings, and investment calculators work on the rate you give them and do not model income tax on interest or gains, so treat their results as before-tax figures unless the page states otherwise."
       }
     ]
   },
@@ -204,6 +228,18 @@
       {
         "question": "Do I need to install anything?",
         "answer": "No installation required. The tools run directly in your browser on desktop and mobile."
+      },
+      {
+        "question": "What size should a favicon be?",
+        "answer": "Modern browsers use a 32 by 32 pixel icon in tabs, and phones and tablets ask for larger versions for home-screen shortcuts, up to 512 by 512 for app-style icons. The Favicon Generator on this page produces the standard set from one image, so start from a square source of at least 512 by 512 pixels and keep the design simple enough to read at 16 by 16."
+      },
+      {
+        "question": "How do I get a color palette from a photo?",
+        "answer": "Open the Color Palette Generator, add your photo, and it extracts the dominant colors with their hex codes. For one exact color, use the Color Picker to sample a single pixel instead. A palette from a photo works best when the photo already has the mood you want, because the tool reports the colors that are there, not colors that would go well with them."
+      },
+      {
+        "question": "Can I make a signature image for documents?",
+        "answer": "Yes. The Signature Maker lets you draw or type a signature and download it as an image you can place in a document. Use a transparent background if the document already has a signature line, and keep the downloaded file somewhere private, because anyone with the image can paste it into a document."
       }
     ]
   },
