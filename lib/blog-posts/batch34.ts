@@ -96,6 +96,8 @@ export const batch34: BlogPost[] = [
 <dd>Use H.264 when the clip has to play everywhere, including older phones, TVs, and browsers, because it is the most compatible codec in use. Use H.265 when every device that will play the clip is modern, because it reaches the same quality at roughly 25 to 50 percent less bitrate, which is a meaningfully smaller file. Add about 4 to 5 to the CRF number when you switch: CRF 23 in H.264 is roughly CRF 27 or 28 in H.265. If you are unsure who will watch it, ship H.264.</dd>
 <dt>Can I compress a video to an exact size, like 20 MB?</dt>
 <dd>Not in one click with a CRF setting, because CRF targets quality and the file size is whatever that quality costs on your footage. To hit an exact size, use the bitrate formula: total bitrate in kbps is target size in MB times 8,000, divided by seconds, then subtract about 128 kbps for audio. For a 60 second clip under Discord's 20 MB limit, aim for 19 MB, which needs about 2,533 kbps total, or about 2,400 kbps of video. The Video Compressor on this site does not have a target-size mode yet, so the practical route is to pick a preset, check the output size, and step the preset up or the resolution down until it fits.</dd>
+<dt>How do I share a clip from my YouTube Recap?</dt>
+<dd>Download the Recap cards you want before the end of December, because YouTube removes Recap after that. Cards are tall story images, so crop one to square before posting it in a feed, and compress it if the PNG is heavy. Our guide on <a href="/blog/youtube-recap-2026">YouTube Recap 2026</a> covers the steps on phone and computer, the eligibility rules, and saving your cards in time.</dd>
 </dl>
 </section>`,
   },
