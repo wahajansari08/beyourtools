@@ -1499,7 +1499,7 @@ export const PAIR_DEEP_DIVES: Record<string, PairDeepDive> = {
       {
         question: "Can I convert PNG images to PDF this way?",
         answer:
-          "Not on this page: the image converter route takes JPG, PNG, WebP, AVIF, GIF, BMP, and SVG as sources, but the dedicated JPG to PDF tool in the PDF tools section accepts JPG and JPEG files only. For PNG images, use the separate PNG to PDF tool, which works the same way, one page per image.",
+          "Not on this page: this converter accepts JPG and JPEG files only, and JPG and PNG cannot be mixed in one batch. For PNG images, use the PNG to PDF converter, which works the same way, one page per image. If you have both formats, convert each batch separately and join the two PDFs with the Merge PDF tool.",
       },
     ],
   },
