@@ -5,7 +5,7 @@ import { SITE } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { tools } from "@/lib/tools-config";
-import { pdfTools } from "@/lib/pdf-tools-config";
+import { pdfTools, pdfToolHref } from "@/lib/pdf-tools-config";
 import { conversionRoutes, imageTools } from "@/lib/image-tools-config";
 import { videoTools } from "@/lib/video-tools-config";
 import { audioTools } from "@/lib/audio-tools-config";
@@ -95,7 +95,7 @@ export default async function AllToolsPage() {
     {
       key: "pdf",
       title: t("groups.pdf"),
-      tools: await resolveItems(locale, pdfTools.map((x) => ({ slug: x.slug, href: `/pdf-tools/${x.slug}` }))),
+      tools: await resolveItems(locale, pdfTools.map((x) => ({ slug: x.slug, href: pdfToolHref(x.slug) }))),
     },
     {
       key: "video",

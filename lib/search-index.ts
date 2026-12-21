@@ -4,7 +4,7 @@
  */
 
 import { tools } from "./tools-config";
-import { pdfTools } from "./pdf-tools-config";
+import { pdfTools, pdfToolHref } from "./pdf-tools-config";
 import { conversionRoutes, getFormat, imageTools } from "./image-tools-config";
 import { videoTools } from "./video-tools-config";
 import { designTools } from "./design-tools-config";
@@ -48,7 +48,7 @@ function buildIndex(): SearchResult[] {
       slug: t.slug,
       name: t.name,
       description: t.description,
-      href: `/pdf-tools/${t.slug}`,
+      href: pdfToolHref(t.slug),
       category: `PDF · ${t.category}`,
       section: "pdf",
       icon: t.icon,

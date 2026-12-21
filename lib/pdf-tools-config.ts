@@ -497,6 +497,28 @@ export function getPdfTool(slug: string): PdfToolDef | undefined {
   return pdfTools.find((t) => t.slug === slug);
 }
 
+/**
+ * Canonical-parent decision (Accuracy First rollout, 2026-12-21):
+ * JPG to PDF and PNG to PDF exist twice on the site, here under /pdf-tools/
+ * and as image-converter pair pages. Both run the same jsPDF engine (one
+ * page per image), so they are one job with two URLs competing for the same
+ * query. The Image Converter cluster is the canonical parent: its pair pages
+ * carry the deep worked-example content, the sitewide nav/footer links
+ * already point there, and all 13 image-to-PDF pairs live in that family.
+ * The /pdf-tools/ pages stay live and functional (URLs unchanged) but
+ * canonicalize to the image-converter versions, leave the sitemap, and every
+ * internal link points at the canonical URL via pdfToolHref().
+ */
+export const PDF_TOOL_CANONICAL_OVERRIDES: Record<string, string> = {
+  "jpg-to-pdf": "/image-converter/jpg-to-pdf",
+  "png-to-pdf": "/image-converter/png-to-pdf",
+};
+
+/** Public href for a PDF tool, honoring canonical-parent overrides. */
+export function pdfToolHref(slug: string): string {
+  return PDF_TOOL_CANONICAL_OVERRIDES[slug] ?? `/pdf-tools/${slug}`;
+}
+
 export function pdfToolsByCategory(cat: PdfToolCategory): PdfToolDef[] {
   return pdfTools.filter((t) => t.category === cat);
 }

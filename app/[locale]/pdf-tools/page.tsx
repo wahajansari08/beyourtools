@@ -1,7 +1,7 @@
 import { localizeMetadata, contentLocale, getHubCopy } from "@/lib/i18n-content";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
-import { pdfTools, pdfToolCategories, pdfToolsByCategory } from "@/lib/pdf-tools-config";
+import { pdfTools, pdfToolCategories, pdfToolsByCategory, pdfToolHref } from "@/lib/pdf-tools-config";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, softwareApplicationSchema, faqSchema, SITE, canonical } from "@/lib/seo";
 import Btn from "@/components/Btn";
@@ -89,7 +89,7 @@ export default async function PdfToolsHub() {
             const tool = pdfTools.find((t) => t.slug === slug);
             if (!tool) return null;
             return (
-              <Btn variant="pill" key={slug} href={`/pdf-tools/${slug}`}>
+              <Btn variant="pill" key={slug} href={pdfToolHref(slug)}>
                 <span>{tool.icon}</span>
                 {tool.name}
               </Btn>
@@ -163,7 +163,7 @@ export default async function PdfToolsHub() {
                   return (
                     <Link
                       key={tool.slug}
-                      href={`/pdf-tools/${tool.slug}`}
+                      href={pdfToolHref(tool.slug)}
                       className="focus-ring group flex flex-col justify-between rounded-lg border p-4 transition hover:-translate-y-0.5"
                       style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-surface)" }}
                     >

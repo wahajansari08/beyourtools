@@ -16,6 +16,7 @@ import {
   pdfTools,
   pdfToolCategories,
   pdfToolsByCategory,
+  pdfToolHref,
   type PdfToolCategory,
 } from "@/lib/pdf-tools-config";
 import Btn from "@/components/Btn";
@@ -271,7 +272,7 @@ export default async function PdfCategoryPage({
     itemListSchema(
       catTools.map((t) => ({
         name: t.name,
-        url: canonical(`/pdf-tools/${t.slug}`),
+        url: canonical(pdfToolHref(t.slug)),
         description: t.description,
       }))
     ),
@@ -329,7 +330,7 @@ export default async function PdfCategoryPage({
             {catTools.map((tool) => (
               <Link
                 key={tool.slug}
-                href={`/pdf-tools/${tool.slug}`}
+                href={pdfToolHref(tool.slug)}
                 className="focus-ring group flex flex-col justify-between rounded-lg border p-4 transition hover-card"
                 style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-surface)" }}
               >

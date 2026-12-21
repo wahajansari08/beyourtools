@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { getPdfTool, pdfTools, pdfToolsByCategory } from "@/lib/pdf-tools-config";
+import { getPdfTool, pdfTools, pdfToolsByCategory, pdfToolHref } from "@/lib/pdf-tools-config";
 import PdfToolClient from "./PdfToolClient";
 import Btn from "@/components/Btn";
 import JsonLd from "@/components/JsonLd";
@@ -25,12 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const def = getPdfTool(tool);
   if (!def) return { title: "Not Found" };
   const tc = await getTranslatedToolContent(locale, `pdf:${def.slug}`);
-  const url = localeCanonical(locale, `/pdf-tools/${def.slug}`);
+  // jpg-to-pdf / png-to-pdf canonicalize to their image-converter pair pages
+  // (see PDF_TOOL_CANONICAL_OVERRIDES in lib/pdf-tools-config.ts).
+  const path = pdfToolHref(def.slug);
+  const url = localeCanonical(locale, path);
   const title = tc?.title ?? `${def.name} - Free Online PDF Tool | BeYourTools`;
   const description = tc?.description ?? `${def.description} Free, browser-based, no file upload required.`;
   const image = `${SITE.url}/og-default.png`;
-
-  const path = `/pdf-tools/${def.slug}`;
   return {
     title,
     description,
@@ -69,7 +70,7 @@ export default async function Page({ params }: Props) {
     .filter((t) => t.slug !== def.slug)
     .slice(0, 8);
 
-  const url = localeCanonical(locale, `/pdf-tools/${def.slug}`);
+  const url = localeCanonical(locale, pdfToolHref(def.slug));
 
   const faqs = [
     {
@@ -245,7 +246,7 @@ export default async function Page({ params }: Props) {
             </h2>
             <div className="flex flex-wrap gap-2">
               {related.map((t) => (
-                <Btn key={t.slug} variant="pill" href={`/pdf-tools/${t.slug}`}>
+                <Btn key={t.slug} variant="pill" href={pdfToolHref(t.slug)}>
                   <span aria-hidden="true">{t.icon}</span> {t.name}
                 </Btn>
               ))}

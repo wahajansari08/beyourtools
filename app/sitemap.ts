@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { tools, categories as jsonCategories } from "@/lib/tools-config";
-import { pdfTools, pdfToolCategories } from "@/lib/pdf-tools-config";
+import { pdfTools, pdfToolCategories, PDF_TOOL_CANONICAL_OVERRIDES } from "@/lib/pdf-tools-config";
 import { conversionRoutes, formats, routesBySourceFormat } from "@/lib/image-tools-config";
 import { blogPosts } from "@/lib/blog";
 import { videoTools, videoCategories } from "@/lib/video-tools-config";
@@ -84,9 +84,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // ── PDF tools ──────────────────────────────────────────────────────────────
-  const pdfToolPages: MetadataRoute.Sitemap = pdfTools.map((t) =>
-    url(`/pdf-tools/${t.slug}`, { priority: 0.7 })
-  );
+  // jpg-to-pdf / png-to-pdf canonicalize to the image-converter pair pages,
+  // so their /pdf-tools/ URLs stay out of the sitemap (the pair pages are
+  // already listed with the conversion routes below).
+  const pdfToolPages: MetadataRoute.Sitemap = pdfTools
+    .filter((t) => !(t.slug in PDF_TOOL_CANONICAL_OVERRIDES))
+    .map((t) => url(`/pdf-tools/${t.slug}`, { priority: 0.7 }));
 
   // ── Image format group pages ───────────────────────────────────────────────
   const bySource = routesBySourceFormat();
