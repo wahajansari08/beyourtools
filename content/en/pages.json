@@ -52,6 +52,18 @@
       {
         "question": "Can I also resize, crop or compress images here?",
         "answer": "Yes - the free Image Resizer, Image Cropper and Image Compressor are listed in the Image Editing Tools section above. Like the converters, they run entirely in your browser."
+      },
+      {
+        "question": "Which format should I convert to for a website?",
+        "answer": "Use WebP for most website photos and graphics, because it is usually much smaller than JPG or PNG at similar quality. Keep PNG when you need transparency that older tools must preserve exactly, and keep SVG for logos and icons that should scale. Convert a copy, compare the result, and keep the original file."
+      },
+      {
+        "question": "Why did my converted image get bigger?",
+        "answer": "Converting a compressed format such as JPG or WebP into PNG usually makes the file larger, because PNG stores the image losslessly. The picture has not gained quality, it has only lost compression. If size matters, convert toward WebP or JPG instead, or run the result through the Image Compressor."
+      },
+      {
+        "question": "What happens to transparency when I convert PNG to JPG?",
+        "answer": "JPG has no transparency, so transparent areas are flattened onto a background colour instead of staying see-through. If the image will sit on a coloured page, choose a background that matches, or keep it as PNG or WebP. Check the edges of logos and cut-outs after converting, because flattening shows there first."
       }
     ]
   },
@@ -172,6 +184,18 @@
       {
         "question": "Which barcode formats are supported?",
         "answer": "Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Codabar and more for generation. The decoder and scanner auto-detect the format from any image."
+      },
+      {
+        "question": "Which QR code should I make first?",
+        "answer": "Make a plain URL QR code for a link, a WiFi QR code for a network guests join often, and a QR code with a logo only when the code will be printed or shared as branding. Test every code with your own phone camera before printing it, because a code that scans on screen can still fail when printed too small."
+      },
+      {
+        "question": "Why will my QR code not scan?",
+        "answer": "The usual causes are low contrast, too little quiet space around the code, printing it too small for the amount of data it holds, or a logo covering too much of the centre. Shorten the link, keep dark modules on a light background, leave a clear margin, and print larger rather than adding more decoration."
+      },
+      {
+        "question": "What is the difference between a QR code and a barcode?",
+        "answer": "A barcode such as EAN-13, UPC-A or Code 128 stores a short number or code in one direction and suits products and inventory. A QR code stores more data in two directions, such as a URL, WiFi login or contact details, and any phone camera can read it. Choose by what the scanner on the other side expects."
       }
     ]
   },
@@ -260,6 +284,18 @@
       {
         "question": "Do the tools work offline?",
         "answer": "Once the page has loaded, the tools themselves need no network - counting, converting and generating all happen locally."
+      },
+      {
+        "question": "Which text tool should I start with?",
+        "answer": "Start with the Word Counter when length matters, the Case Converter when formatting is inconsistent, and the URL Encoder when a link or query string is breaking. For placeholder copy, the Lorem Ipsum Generator fills a layout without pretending to be real content. Each tool works on the text you paste, in your browser."
+      },
+      {
+        "question": "Can I clean up text copied from a PDF or a web page?",
+        "answer": "Yes, in stages. Paste the text into the Word Counter first to see how much you actually have, fix capitalisation with the Case Converter, and remove repeated blank lines or stray spaces before you reuse it. Copied PDF text often breaks words across lines, so read the cleaned version once before publishing it."
+      },
+      {
+        "question": "Is it safe to paste private text into these tools?",
+        "answer": "The text tools run in your browser, so what you paste is not uploaded to a server. That suits drafts, emails and documents you would not send to a server-side service. Still be careful where you paste the result afterwards, because sharing the cleaned text is where private content usually leaks."
       }
     ],
     "name": "Text Tools",
@@ -283,6 +319,18 @@
       {
         "question": "Is my data sent anywhere?",
         "answer": "No. Hashing, generation and testing all happen locally in your browser."
+      },
+      {
+        "question": "Which developer tool should I start with?",
+        "answer": "Start with the Regex Tester when a pattern is misbehaving, the UUID Generator when you need test identifiers, and the Timestamp Converter when a log line shows epoch seconds instead of a date. The Hash Generator and Password Generator cover checksums and credentials, and everything runs locally in your browser."
+      },
+      {
+        "question": "Can I use these tools with production data?",
+        "answer": "The tools run in your browser, so pasted data is not uploaded. Even so, treat production secrets with care: generate passwords and UUIDs here freely, but never paste a live private key or token into any web page, including this one, because browser extensions and screenshots are outside the tool's control."
+      },
+      {
+        "question": "Why does my timestamp convert to the wrong time?",
+        "answer": "The usual causes are seconds versus milliseconds, and time zone. A 10-digit value is normally seconds and a 13-digit value is milliseconds, and the same instant shows as different clock times in different zones. Check the unit first, then confirm whether the result is shown in your local time or UTC."
       }
     ],
     "name": "Developer Tools",
@@ -306,6 +354,18 @@
       {
         "question": "How accurate are the results?",
         "answer": "The math is exact for the inputs given (including leap-year-correct age math). BMI categories follow WHO cutoffs; they're screening bands, not medical diagnoses."
+      },
+      {
+        "question": "Which calculator should I start with?",
+        "answer": "Start with the Percentage Calculator for discounts, tips and changes, the BMI Calculator for a quick body mass index check, and the Age Calculator when you need an exact age breakdown rather than a rough year count. Each calculator shows its working where it helps, so you can sanity-check the answer."
+      },
+      {
+        "question": "How do I calculate a percentage increase or decrease?",
+        "answer": "Subtract the old value from the new value, divide by the old value, then multiply by 100. For example, going from 80 to 100 is an increase of 20, and 20 divided by 80 is 0.25, so the increase is 25 percent. The Percentage Calculator does this in both directions and shows the steps."
+      },
+      {
+        "question": "Can I trust these results for money or health decisions?",
+        "answer": "Use them as fast, transparent arithmetic, not as professional advice. The calculators show their formulas and steps so you can verify the maths, but tax, lending and medical decisions depend on rules and personal factors no general calculator knows. Check important figures against the official source before acting."
       }
     ],
     "name": "Calculators",
