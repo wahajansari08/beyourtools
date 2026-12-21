@@ -31,7 +31,7 @@
   },
   "image-converter": {
     "title": "Image Converter",
-    "intro": "Convert images between any format - entirely in your browser. Nothing is uploaded to a server. Supports JPG, PNG, WebP, AVIF, GIF, BMP, SVG, ICO, PDF, and more.",
+    "intro": "Convert images between 118 format combinations - entirely in your browser. Nothing is uploaded to a server. Covers JPG, PNG, WebP, AVIF, GIF, BMP, SVG, ICO and PDF, plus resizing, cropping and compression tools.",
     "faqs": [
       {
         "question": "How do I convert JPG to WebP for free?",
@@ -205,7 +205,7 @@
     "faqs": [
       {
         "question": "Are these finance calculators free to use?",
-        "answer": "Yes - all 40 calculators are completely free with no sign-up, no account, and no usage limits."
+        "answer": "Yes - all 42 finance tools are completely free with no sign-up, no account, and no usage limits."
       },
       {
         "question": "Do these calculators send my data anywhere?",
@@ -235,11 +235,11 @@
   },
   "design-tools": {
     "title": "Design Tools",
-    "intro": "Sample colors from photos, build color palettes and generate favicons - entirely in your browser. No uploads, no account, no limits.",
+    "intro": "Sample colors from photos, build color palettes, generate favicons and draw a signature - entirely in your browser. No uploads, no account, no limits.",
     "faqs": [
       {
         "question": "Are these design tools really free?",
-        "answer": "Yes - all 3 tools are completely free with no sign-up, no watermarks and no usage limits."
+        "answer": "Yes - all 4 tools are completely free with no sign-up, no watermarks and no usage limits."
       },
       {
         "question": "Are my images uploaded to a server?",
@@ -572,12 +572,12 @@
     },
     "what": {
       "heading": "What We Build",
-      "introHtml": "<p class=\"mb-4\">BeYourTools provides over <strong>320+ free tools</strong> across seven categories, all built to run instantly right in your browser:</p>",
+      "introHtml": "<p class=\"mb-4\">BeYourTools provides over <strong>300+ free tools</strong> across eleven categories, all built to run instantly right in your browser:</p>",
       "categories": [
         {
           "label": "JSON & Developer Tools",
           "href": "/json-tools",
-          "count": "30+ Browser Utilities",
+          "count": "30 Browser Utilities",
           "desc": "Format, validate, and compare JSON data in your browser. Decode JWT tokens and convert JSON to CSV, YAML, Python, and SQL with zero server uploads.",
           "icon": "{ }",
           "iconBg": "color-mix(in srgb, var(--accent-text) 15%, transparent)",
@@ -607,7 +607,7 @@
         {
           "label": "Video Tools Suite",
           "href": "/video-tools",
-          "count": "20 Media Utilities",
+          "count": "21 Media Utilities",
           "desc": "Compress and trim videos right in your browser. Convert MP4, WebM, and MKV files, create animated GIFs, and grab clean video frames.",
           "icon": "🎬",
           "iconBg": "color-mix(in srgb, #8b5cf6 15%, transparent)",
@@ -637,12 +637,52 @@
         {
           "label": "Financial & Business Calculators",
           "href": "/finance-tools",
-          "count": "40+ Finance Calculators",
+          "count": "42 Finance Tools",
           "desc": "Calculate loan payments, payoff dates, interest, and profit margins. Plan your budget, compare debts, and estimate your take-home paycheck.",
           "icon": "💰",
           "iconBg": "color-mix(in srgb, #10b981 15%, transparent)",
           "iconColor": "#10b981",
           "wide": true
+        },
+        {
+          "label": "Design Tools",
+          "href": "/design-tools",
+          "count": "4 Design Helpers",
+          "desc": "Pick colors from any image, build color palettes, generate favicons, and draw a signature, all in your browser.",
+          "icon": "◐",
+          "iconBg": "color-mix(in srgb, var(--accent) 15%, transparent)",
+          "iconColor": "var(--accent-text)",
+          "wide": false
+        },
+        {
+          "label": "Text Tools",
+          "href": "/text-tools",
+          "count": "5 Text Utilities",
+          "desc": "Count words, change text case, generate placeholder text, encode URLs, and turn text into speech without uploading a word.",
+          "icon": "Aa",
+          "iconBg": "color-mix(in srgb, var(--accent-text) 15%, transparent)",
+          "iconColor": "var(--accent-text)",
+          "wide": false
+        },
+        {
+          "label": "Developer Tools",
+          "href": "/developer-tools",
+          "count": "7 Developer Utilities",
+          "desc": "Test regex, generate UUIDs and passwords, hash text, convert timestamps, preview Markdown, and build meta tags locally.",
+          "icon": "</>",
+          "iconBg": "color-mix(in srgb, #8b5cf6 15%, transparent)",
+          "iconColor": "#8b5cf6",
+          "wide": false
+        },
+        {
+          "label": "Calculators",
+          "href": "/calculators",
+          "count": "9 Everyday Calculators",
+          "desc": "Percentages, BMI, age, unit conversion, time zones, a stopwatch and a Pomodoro timer, with instant answers.",
+          "icon": "%",
+          "iconBg": "color-mix(in srgb, #10b981 15%, transparent)",
+          "iconColor": "#10b981",
+          "wide": false
         }
       ]
     },

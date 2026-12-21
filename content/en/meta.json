@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "BeYourTools - Free Online Tools for Everyone",
-    "description": "200+ free browser-based developer and utility tools: JSON, image converter, PDF, audio, video, and QR codes. Fast, private, no sign-up."
+    "description": "300+ free browser-based developer and utility tools: JSON, image converter, PDF, audio, video, and QR codes. Fast, private, no sign-up."
   },
   "blog": {
     "title": "Blog - Free Developer Guides & Tutorials | BeYourTools",
@@ -9,7 +9,7 @@
   },
   "about": {
     "title": "About BeYourTools - Free Browser-Based Online Tools",
-    "description": "Learn about BeYourTools: our mission, client-side technology, and 290+ free browser tools for JSON, images, PDFs, audio, video, and finance."
+    "description": "Learn about BeYourTools: our mission, client-side technology, and 300+ free browser tools for JSON, images, PDFs, audio, video, and finance."
   },
   "contact": {
     "title": "Contact Us - Support & Feedback | BeYourTools",
@@ -33,7 +33,7 @@
   },
   "json-tools": {
     "title": "JSON Tools - Free Online Formatter & Validator | BeYourTools",
-    "description": "30+ free browser-based JSON tools. Format, validate, diff, convert, generate, and inspect JSON - no upload, no sign-up, 100% private."
+    "description": "30 free browser-based JSON tools. Format, validate, diff, convert, generate, and inspect JSON - no upload, no sign-up, 100% private."
   },
   "image-converter": {
     "title": "Image Converter - Convert JPG, PNG & WebP | BeYourTools",
@@ -45,7 +45,7 @@
   },
   "video-tools": {
     "title": "Video Tools - Free Online Editor & Converter | BeYourTools",
-    "description": "20 free browser-based video tools to compress, cut, trim, convert, resize, crop, merge, create GIFs, extract frames, and edit audio locally."
+    "description": "21 free browser-based video tools to compress, cut, trim, convert, resize, crop, merge, create GIFs, extract frames, and edit audio locally."
   },
   "audio-tools": {
     "title": "Audio Tools - Free Online Audio Converters | BeYourTools",
@@ -56,12 +56,12 @@
     "description": "Free browser-based QR code and barcode tools to generate, scan, and decode Code 128, EAN, UPC, and WiFi codes. 100% private, no sign-up."
   },
   "finance-tools": {
-    "title": "Finance Calculators - 40 Free Online Tools | BeYourTools",
-    "description": "40 free browser-based finance calculators for profit margins, loan payments, debt payoff, savings, and taxes. 100% private, no sign-up."
+    "title": "Finance Calculators - 42 Free Online Tools | BeYourTools",
+    "description": "42 free browser-based finance tools for profit margins, loan payments, debt payoff, savings, and taxes. 100% private, no sign-up."
   },
   "design-tools": {
     "title": "Design Tools - Free Color Picker, Palette & Favicon Generator | BeYourTools",
-    "description": "3 free browser-based design tools: pick colors from any image, generate color palettes and create favicons. Fast, private, no file upload."
+    "description": "4 free browser-based design tools: pick colors from any image, generate color palettes, create favicons, and draw a signature. Fast, private, no file upload."
   },
   "text-tools": {
     "title": "Text Tools - Word Counter, Case Converter & More | BeYourTools",

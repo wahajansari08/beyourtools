@@ -125,7 +125,7 @@
     "home": "Home",
     "language": "Language",
     "megaFootnote": "All tools are 100% free · No sign-up · Files never leave your browser",
-    "megaSubtitle": "200+ free browser-based tools, nothing leaves your device",
+    "megaSubtitle": "300+ free browser-based tools, your files never leave your browser",
     "megaTitle": "All Tools",
     "openMenu": "Open menu",
     "search": "Search",
@@ -143,11 +143,11 @@
     "clearSearch": "Clear search",
     "hint": "Try “pdf”, “json”, “qr”…",
     "noResults": "No tools found for “{query}”.",
-    "placeholder": "Search 200+ free tools…",
+    "placeholder": "Search 300+ free tools…",
     "results": "{count} results"
   },
   "home": {
-    "badge": "100% client-side: nothing leaves your browser",
+    "badge": "100% client-side: your files never leave your browser",
     "h1a": "Every tool you need,",
     "h1b": "right here.",
     "sub": "Free browser-based tools for developers and designers: JSON utilities, image converters, PDF tools and more. No installs, no accounts, no limits.",
@@ -177,17 +177,17 @@
       },
       "image": {
         "title": "Image Tools",
-        "description": "{count} ways to work with images: JPG, PNG, WebP, AVIF, SVG, ICO and PDF conversion, plus resizing, cropping and compression.",
+        "description": "{count} image conversion combinations: JPG, PNG, WebP, AVIF, SVG, ICO and PDF, plus resizing, cropping and compression tools.",
         "cta": "All Image Tools"
       },
       "design": {
         "title": "Design Tools",
-        "description": "{count} design helpers: pick colors from any image, build palettes and generate favicons for your site.",
+        "description": "{count} design helpers: pick colors from any image, build palettes, generate favicons and draw a signature.",
         "cta": "All Design Tools"
       },
       "pdf": {
         "title": "PDF Tools",
-        "description": "{count} PDF tools that run entirely in your browser: merge, split, compress, protect and more.",
+        "description": "{count} PDF tools to merge, split, compress, protect and convert. Most run entirely in your browser, with no upload.",
         "cta": "All PDF Tools"
       },
       "video": {
@@ -207,7 +207,7 @@
       },
       "finance": {
         "title": "Finance Calculators",
-        "description": "{count} finance calculators: loans, margins, savings, debt payoff, ROI and taxes, explained in plain language.",
+        "description": "{count} finance tools: loans, margins, savings, debt payoff, ROI, taxes and invoices, explained in plain language.",
         "cta": "All Finance Tools",
         "viewAll": "View all Finance Tools"
       },
@@ -250,7 +250,7 @@
       },
       {
         "question": "What JSON tools are available?",
-        "answer": "We offer 30+ JSON tools including formatter, validator, diff, schema generator, JSONPath tester, JWT decoder, and converters to CSV, TypeScript, Python, SQL, and more."
+        "answer": "We offer 30 JSON tools including formatter, validator, diff, schema generator, JSONPath tester, JWT decoder, and converters to CSV, TypeScript, Python, SQL, and more."
       },
       {
         "question": "Can I convert images for free?",
@@ -269,7 +269,7 @@
     "byAuthor": "By {name}",
     "ctaTitleA": "Everything runs in",
     "ctaTitleB": "your browser",
-    "ctaSub": "No data leaves your device. No accounts. No rate limits. BeYourTools is free forever.",
+    "ctaSub": "Your files never leave your device. No accounts. No rate limits. BeYourTools is free forever.",
     "perks": [
       {
         "title": "Private",
@@ -294,7 +294,7 @@
       "free": "100% free",
       "freeLabel": "no hidden paywalls",
       "noSignup": "No sign-up",
-      "noSignupLabel": "nothing leaves your device"
+      "noSignupLabel": "your files stay on your device"
     },
     "howItWorks": {
       "eyebrow": "How it works",

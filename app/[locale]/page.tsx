@@ -3,7 +3,7 @@ import { localizeMetadata, contentLocale, getTranslatedBlogPost } from "@/lib/i1
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { tools } from "@/lib/tools-config";
-import { pdfTools } from "@/lib/pdf-tools-config";
+import { pdfTools, pdfToolHref } from "@/lib/pdf-tools-config";
 import { conversionRoutes, imageTools } from "@/lib/image-tools-config";
 import { videoTools } from "@/lib/video-tools-config";
 import { audioTools } from "@/lib/audio-tools-config";
@@ -22,20 +22,20 @@ import { routing } from "@/i18n/routing";
 const __enMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "BeYourTools - Free Online Tools for Everyone",
-  description: "200+ free browser-based developer and utility tools: JSON, image converter, PDF, audio, video, and QR codes. Fast, private, no sign-up.",
+  description: "300+ free browser-based developer and utility tools: JSON, image converter, PDF, audio, video, and QR codes. Fast, private, no sign-up.",
   keywords: "free online tools, JSON formatter, image converter, PDF tools, audio converter, mp3 converter, video compressor, QR code generator, barcode generator",
   alternates: { canonical: SITE.url },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website", url: SITE.url, siteName: SITE.name, locale: "en_US",
     title: "BeYourTools - Free Online Tools for Everyone",
-    description: "200+ free browser-based tools - JSON, image, PDF, audio, video, QR codes and more. Nothing leaves your browser.",
+    description: "300+ free browser-based tools - JSON, image, PDF, audio, video, QR codes and more. Your files never leave your browser.",
     images: [{ url: `${SITE.url}/og-default.png`, width: 1200, height: 630, alt: "BeYourTools - Free Online Tools" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "BeYourTools - Free Online Tools for Everyone",
-    description: "200+ free browser-based tools. Nothing leaves your browser.",
+    description: "300+ free browser-based tools. Your files never leave your browser.",
     site: SITE.twitter,
     images: [`${SITE.url}/og-default.png`],
   },
@@ -53,7 +53,7 @@ const PDF_FEATURED   = ["pdf-to-jpg","jpg-to-pdf","merge-pdf","split-pdf","pdf-c
 const VIDEO_FEATURED = ["video-compressor","video-cutter","video-converter","social-video-resizer","mp4-to-mp3","video-to-gif","video-thumbnail-generator","video-resizer","remove-audio-from-video"];
 const AUDIO_FEATURED = ["mp3-converter","audio-converter","mp4-to-mp3","mp3-cutter","audio-cutter","mp3-compressor","mp3-merger","audio-joiner","mp3-to-wav","wav-to-mp3","m4a-to-mp3","mp3-volume-booster"];
 const QR_FEATURED    = ["qr-code-generator","qr-code-generator-with-logo","qr-code-scanner","qr-code-decoder","wifi-qr-code-generator","barcode-generator","barcode-generator-with-logo","barcode-scanner","barcode-decoder","upc-barcode-generator","ean-barcode-generator","code-128-barcode-generator"];
-const DESIGN_FEATURED = ["color-picker","color-palette-generator","favicon-generator"];
+const DESIGN_FEATURED = ["color-picker","color-palette-generator","favicon-generator","signature-maker"];
 const TEXT_FEATURED = ["word-counter","case-converter","lorem-ipsum-generator","url-encoder-decoder"];
 const DEV_FEATURED = ["password-generator","regex-tester","uuid-generator","hash-generator","timestamp-converter"];
 const CALC_FEATURED = ["percentage-calculator","bmi-calculator","age-calculator"];
@@ -81,11 +81,13 @@ const textCount    = generalTools.filter((t) => t.category === "Text Tools").len
 const devCount     = generalTools.filter((t) => t.category === "Developer Tools").length;
 const calcCount    = generalTools.filter((t) => t.category === "Calculators").length;
 
-// Total tool pages across every category (for the stats bar under the hero)
+// Total tool pages across every category (for the stats bar under the hero).
+// Minus 1: /mp4-to-mp3 is registered in both the video and audio configs but
+// is a single page, so the unique tool-page count is 301, not 302.
 const totalToolCount =
   tools.length + conversionRoutes.length + imageTools.length + designTools.length +
   pdfTools.length + videoTools.length + audioTools.length + qrBarcodeTools.length +
-  generalTools.length + financeTools.length;
+  generalTools.length + financeTools.length - 1;
 const categoryCount = 11; // json, image, design, pdf, video, audio, qr, finance, text, dev, calc
 const languageCount = routing.locales.length;
 
@@ -215,7 +217,7 @@ async function Hero() {
           ].map(({ count, key }) => (
             <div key={key} className="text-center">
               <div className="font-display text-2xl font-bold sm:text-3xl" style={{ color: "#ffffff" }}>
-                {count}+
+                {count}
               </div>
               <div className="mt-1 text-[11px] font-medium uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.4)" }}>
                 {t(`stats.${key}`)}
@@ -236,7 +238,7 @@ async function StatsBar() {
   const locale = await contentLocale();
   const t = await getTranslations({ locale, namespace: "home" });
   const stats = [
-    { value: `${totalToolCount}+`, label: t("statsBar.tools", { count: totalToolCount }), sub: t("statsBar.toolsLabel") },
+    { value: `${totalToolCount}`, label: t("statsBar.tools", { count: totalToolCount }), sub: t("statsBar.toolsLabel") },
     { value: `${categoryCount}`,   label: t("statsBar.categories", { count: categoryCount }), sub: t("statsBar.categoriesLabel") },
     { value: `${languageCount}`,   label: t("statsBar.languages", { count: languageCount }), sub: t("statsBar.languagesLabel") },
   ];
@@ -371,7 +373,7 @@ async function ToolSections() {
         id="pdf-tools" icon="pdf" {...withCount("pdf", pdfCount)}
         href="/pdf-tools"
         featured={PDF_FEATURED.map((s) => pdfTools.find((t) => t.slug === s)).filter(Boolean) as typeof pdfTools}
-        cardHref={(s) => `/pdf-tools/${s}`} />
+        cardHref={(s) => pdfToolHref(s)} />
 
       <ToolSection
         id="video-tools" icon="video" {...withCount("video", videoCount)}
