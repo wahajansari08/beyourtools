@@ -48,6 +48,7 @@ import { batch47 } from "./blog-posts/batch47";
 import { batch48 } from "./blog-posts/batch48";
 import { batch49 } from "./blog-posts/batch49";
 import { batch50 } from "./blog-posts/batch50";
+import { batch51 } from "./blog-posts/batch51";
 
 export interface BlogPost {
   slug: string;
@@ -120,6 +121,7 @@ export const blogPosts: BlogPost[] = [
   ...batch48,
   ...batch49,
   ...batch50,
+  ...batch51,
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
