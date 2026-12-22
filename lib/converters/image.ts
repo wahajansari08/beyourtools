@@ -229,10 +229,16 @@ function loadJsPdf(): Promise<void> {
   jsPdfLoading = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-    script.integrity = "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfYThS+L58wA==";
+    // SRI verified 2026-12-21 against the served file bytes and cdnjs API metadata.
+    // The previous hash had a corrupted tail, so browsers blocked the script and
+    // every *-to-pdf pair page failed.
+    script.integrity = "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==";
     script.crossOrigin = "anonymous";
     script.onload  = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load jsPDF"));
+    script.onerror = () => {
+      jsPdfLoading = null; // allow a retry instead of caching the failure forever
+      reject(new Error("Failed to load jsPDF"));
+    };
     document.head.appendChild(script);
   });
   return jsPdfLoading;
