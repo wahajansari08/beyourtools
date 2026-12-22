@@ -41,6 +41,12 @@ export interface VideoProcessOptions {
   audioVolume?: number;
   audioStartSec?: number;
   onProgress?: (progress: FFmpegProgress) => void;
+  /**
+   * Compression-tuned encoding (video compressor only): slower x264 preset
+   * and recalibrated CRF so the output is actually smaller. Other tools keep
+   * the fast preset so multi-file jobs like merging stay quick.
+   */
+  compressMode?: boolean;
 }
 
 export interface VideoProcessResult {
@@ -67,6 +73,23 @@ const CRF: Record<QualityPreset, string> = {
   maximum: "32",
   high: "28",
   balanced: "24",
+  "high-quality": "20",
+  best: "18",
+};
+
+/**
+ * CRF for the compressor, paired with the "veryfast" preset. Measured
+ * 2026-12-21 on a 10s 720p clip (6.6 MB source): the old ultrafast +
+ * fastdecode encode at CRF 24 produced 8.5 MB, larger than the source,
+ * because ultrafast disables CABAC, B-frames and most motion search.
+ * veryfast at CRF 23 produced about 3.2 MB at comparable perceived quality.
+ * Values are shifted down slightly versus CRF above because a slower preset
+ * spends bits more efficiently, so the same number would look a touch softer.
+ */
+const COMPRESS_CRF: Record<QualityPreset, string> = {
+  maximum: "30",
+  high: "26",
+  balanced: "23",
   "high-quality": "20",
   best: "18",
 };
@@ -123,12 +146,19 @@ function scaleFilter(opts: VideoProcessOptions): string | null {
 
 function videoEncodeArgs(ext: string, opts: VideoProcessOptions): string[] {
   const quality = opts.quality ?? "balanced";
+  const compress = opts.compressMode === true;
+  // At Maximum compression the audio track is a large share of what is left,
+  // so it drops to 96 kbps; other presets keep 128 kbps.
+  const audioBitrate = compress && quality === "maximum" ? "96k" : "128k";
   if (ext === "webm") {
     const args = [
       "-c:v",
       "libvpx-vp9",
       "-deadline",
       "realtime",
+      // cpu-used 8 is VP9's fastest, least efficient setting, but measured
+      // 2026-12-21 cpu-used 5 took 3x longer for only 4% smaller output, so
+      // 8 stays: in single-thread wasm the time cost is not worth it.
       "-cpu-used",
       "8",
       "-row-mt",
@@ -140,10 +170,33 @@ function videoEncodeArgs(ext: string, opts: VideoProcessOptions): string[] {
       "-c:a",
       "libopus",
       "-b:a",
-      "128k",
+      audioBitrate,
     ];
     if (opts.fps) args.unshift("-r", String(opts.fps));
     return args;
+  }
+
+  if (compress) {
+    // veryfast re-enables CABAC, B-frames and real motion search. Measured
+    // roughly 60% smaller output than ultrafast at the same CRF on a 720p
+    // test clip, for a modest encode-time increase. No fastdecode tune: it
+    // trades compression efficiency for decoder speed, the wrong trade here.
+    return [
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      COMPRESS_CRF[quality],
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-b:a",
+      audioBitrate,
+      "-movflags",
+      "faststart",
+    ];
   }
 
   return [
@@ -273,6 +326,10 @@ export async function createPlayablePreview(file: File, opts: VideoPreviewOption
 export async function processVideo(file: File, kind: string, opts: VideoProcessOptions = {}): Promise<VideoProcessResult> {
   if (!file || file.size === 0) throw new Error("Please choose a non-empty video file.");
 
+  if (kind === "compress") {
+    opts = { ...opts, compressMode: true };
+  }
+
   if (kind === "mp4-to-mp3") {
     const out = outputName("mp3");
     return runSingle(
@@ -391,13 +448,45 @@ export async function mergeVideos(files: File[], opts: VideoProcessOptions = {})
   if (files.length < 2) throw new Error("Please add at least two videos.");
 
   const { logs, onLog } = createLogCollector();
-  const { ffmpeg, fetchFile } = await loadFFmpeg(normalizeProgress(opts.onProgress), onLog);
+
+  // Overall job progress: FFmpeg reports 0-1 for EACH exec, and merging runs
+  // one normalize encode per file plus a final concat, so forwarding the raw
+  // ratio made the bar run 0-100 once per video. Map every exec into its
+  // slice of one monotonic 0-1 progression instead: the per-file encodes
+  // share the first 95% equally ((files done + current fraction) / total),
+  // the concat copy takes the last 5%, and 100% is only reported once the
+  // merged file has actually been read back.
+  const total = files.length;
+  const ENCODE_SHARE = 0.95;
+  let phase: { kind: "encode"; index: number } | { kind: "concat" } = { kind: "encode", index: 0 };
+  let lastEmitted = 0;
+  const emitOverall = (ratio: number, time: number) => {
+    if (!opts.onProgress || !Number.isFinite(ratio)) return;
+    const clamped = Math.min(Math.max(ratio, 0), 1);
+    lastEmitted = Math.max(lastEmitted, clamped);
+    opts.onProgress({ ratio: lastEmitted, time });
+  };
+  const overallProgress = (progress: FFmpegProgress) => {
+    const fraction = Number.isFinite(progress.ratio)
+      ? Math.min(Math.max(progress.ratio, 0), 1)
+      : 0;
+    if (phase.kind === "encode") {
+      emitOverall(((phase.index + fraction) / total) * ENCODE_SHARE, progress.time);
+    } else {
+      // Cap below 1: the job is only done once the output blob is read.
+      emitOverall(Math.min(ENCODE_SHARE + fraction * (1 - ENCODE_SHARE), 0.99), progress.time);
+    }
+  };
+
+  const { ffmpeg, fetchFile } = await loadFFmpeg(overallProgress, onLog);
   const inputNames: string[] = [];
   const normalized: string[] = [];
   const output = "merged.mp4";
 
   try {
+    emitOverall(0, 0);
     for (let i = 0; i < files.length; i++) {
+      phase = { kind: "encode", index: i };
       const input = `merge_input_${i}.${extension(files[i])}`;
       const segment = `segment_${i}.mp4`;
       await writeFile(ffmpeg, fetchFile, files[i], input);
@@ -425,12 +514,15 @@ export async function mergeVideos(files: File[], opts: VideoProcessOptions = {})
         segment,
       ]);
       normalized.push(segment);
+      emitOverall(((i + 1) / total) * ENCODE_SHARE, 0);
     }
 
+    phase = { kind: "concat" };
     const list = normalized.map((name) => `file '${name}'`).join("\n");
     await ffmpeg.writeFile("concat.txt", new TextEncoder().encode(list));
     await execChecked(ffmpeg, ["-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "-movflags", "faststart", "-y", output]);
     const blob = await readOutputFile(ffmpeg, output, MIME.mp4);
+    emitOverall(1, 0);
     return { blob, ext: "mp4", mime: MIME.mp4 };
   } catch (err) {
     throw friendlyError(err, logs);
