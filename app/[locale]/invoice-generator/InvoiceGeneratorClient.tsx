@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Btn from "@/components/Btn";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 interface LineItem {
   id: number;
@@ -81,6 +80,8 @@ export default function InvoiceGeneratorClient() {
   const downloadPdf = async () => {
     setGenerating(true);
     try {
+      // Lazy-load pdf-lib on first use: keeps ~175 KB out of First Load JS.
+      const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
       const doc = await PDFDocument.create();
       const font = await doc.embedFont(StandardFonts.Helvetica);
       const bold = await doc.embedFont(StandardFonts.HelveticaBold);

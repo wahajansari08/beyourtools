@@ -49,6 +49,27 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // Public static assets: cache at the edge/browser instead of
+        // revalidating against the origin on every crawler/social fetch
+        // (public/ files otherwise ship max-age=0, must-revalidate).
+        source: "/:file(og-default.png|icon-192.png|icon-512.png|apple-touch-icon.png)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
     ];
   },
   async redirects() {

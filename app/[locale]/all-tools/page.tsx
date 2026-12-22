@@ -63,6 +63,9 @@ async function resolveItems(locale: string, raw: RawTool[]) {
 
 function pairName(slug: string): string {
   const [from, , to] = slug.split("-");
+  // Non-pair slugs (e.g. a tool whose copy entry is not registered yet)
+  // must not crash the whole index.
+  if (!from || !to) return slug;
   return `${from.toUpperCase()} to ${to.toUpperCase()}`;
 }
 
