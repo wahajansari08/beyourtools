@@ -85,6 +85,7 @@ export const batch35: BlogPost[] = [
 <p>Some files barely shrink, and knowing why saves a wasted hour. An already efficiently encoded file has little left to remove: the test on this site proved it, with a 4 MB file at 128 kbps growing to about 10 MB when re-encoded at 320 kbps. A recording that is mostly silence still costs bits for the audible parts, and a very short clip is dominated by its container overhead, so a 5 second voice note will not shrink much at any setting.</p>
 <p>If a file will not shrink, the answer is usually to shorten it, lower the bitrate one step, or share a link instead of the file. A cloud link or a document send has no quality cost at all, and for a long recording it is often the right answer. Compression is a tool for fitting audio under a limit, not a way to make a large file small for free.</p>
 <section class="faq">
+<p>One case where a smaller file is not the goal but a longer one is: building an all-night sleep sound from a short noise clip. Our guide to <a href="/blog/white-noise-pink-noise-brown-noise-sleep">white, pink and brown noise for sleep</a> covers which colour to choose and how loud to play it.</p>
 <h2>Frequently Asked Questions</h2>
 <dl>
 <dt>What bitrate should I use to compress audio without losing quality?</dt>
