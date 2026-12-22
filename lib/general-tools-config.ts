@@ -92,7 +92,7 @@ export const generalTools: GeneralTool[] = [
       { question: "How are hashtags and mentions counted?", answer: "Words are sequences separated by whitespace, so a hashtag or mention with no spaces counts as one word, just as it would in most editors. If you paste a caption with line breaks, each line break counts as a separator, not as a word." },
       { question: "Can I use the word target for a caption or bio?", answer: "Yes, for a word target, not a character target: type the word count you are aiming for and the progress bar tracks your draft against it. For a character limit, use the live character count instead, since the target tracker measures words." },
     ],
-    related: ["case-converter", "lorem-ipsum-generator", "url-encoder-decoder", "json-formatter"],
+    related: ["case-converter", "text-diff-checker", "lorem-ipsum-generator", "url-encoder-decoder"],
   },
   {
     slug: "case-converter",
@@ -127,7 +127,7 @@ export const generalTools: GeneralTool[] = [
       { question: "Does Sentence case keep names and acronyms capitalized?", answer: "No. Sentence case lowercases every letter except the first letter of each sentence, so names and acronyms lose their capitals. For example, the Eiffel Tower is in Paris. NASA launched a rocket becomes The eiffel tower is in paris. Nasa launched a rocket. Title Case does the same kind of folding: it lowercases each word first and then capitalizes it, so NASA becomes Nasa. If your text has names, acronyms, or brand spellings such as iPhone, check the result and fix those words by hand after converting." },
       { question: "What does Remove extra spaces do, and how do I re-roll rAnDoM cAsE?", answer: "Remove extra spaces cleans the text before converting: it collapses runs of spaces and tabs to a single space, trims every line, and drops empty lines. For example, pasting hello, three spaces, world, then a blank line, then spaced out gives hello world on the first line and spaced out on the second, with the blank line gone. Random case gives each letter an independent 50-50 chance of upper or lower case, so a 10 letter word has 1,024 possible mixes. Press Shuffle random case to re-roll a fresh mix." },
     ],
-    related: ["word-counter", "url-encoder-decoder", "lorem-ipsum-generator", "base64"],
+    related: ["word-counter", "text-diff-checker", "url-encoder-decoder", "lorem-ipsum-generator"],
   },
   {
     slug: "lorem-ipsum-generator",
@@ -205,6 +205,44 @@ export const generalTools: GeneralTool[] = [
       { question: "Does it handle non-English characters?", answer: "Yes - unicode characters are UTF-8 encoded first, then percent-encoded, which is the web standard. Emoji work too." },
     ],
     related: ["base64", "case-converter", "word-counter", "json-formatter"],
+  },
+  {
+    slug: "text-diff-checker",
+    name: "Text Diff Checker",
+    description: "Compare two texts side by side and highlight every added, removed and changed line and word.",
+    category: "Text Tools",
+    hub: "/text-tools",
+    title: "Text Diff Checker - Compare Two Texts Online | BeYourTools",
+    metaDescription:
+      "Free text diff checker: paste two versions of any text and see added, removed and changed lines highlighted, with word-level detail. Runs in your browser, nothing is uploaded.",
+    tagline:
+      "Two versions of a document and no idea what changed? Paste both and every added, removed and edited line is highlighted, down to the exact words that differ.",
+    keywords: ["text diff checker", "compare two texts", "diff checker online", "text compare tool", "find differences between two texts", "document comparison"],
+    howTo: [
+      { title: "Paste the original", text: "Drop the first version of your text into the left box." },
+      { title: "Paste the changed version", text: "Drop the second version into the right box. The comparison runs as you type." },
+      { title: "Read the highlights", text: "Green lines were added, red lines were removed, and changed lines show the exact words that differ in both versions." },
+      { title: "Tune the comparison", text: "Ignore case or ignore whitespace when formatting differences should not count as changes." },
+    ],
+    features: [
+      "Line-by-line comparison with added and removed lines highlighted",
+      "Word-level highlighting inside changed lines",
+      "Ignore case and ignore whitespace options",
+      "Live diff as you type, no button to press",
+      "Counts of added, removed and changed lines",
+      "Works for prose, code, config files and lists",
+      "Private - both texts stay in your browser",
+    ],
+    faqs: [
+      { question: "How does the text diff checker work?", answer: "It compares the two texts line by line using a longest-common-subsequence diff, the same family of algorithm behind version control. Lines only in the second text are marked added, lines only in the first are marked removed, and lines that were edited are paired up so the changed words can be highlighted inside them." },
+      { question: "What is the difference between line diff and word diff?", answer: "Line diff tells you which lines were added, removed or edited. Word diff goes one level deeper inside an edited line and highlights the exact words that changed, so a one-word fix in a long paragraph is easy to spot instead of re-reading the whole line." },
+      { question: "Can I compare code or config files?", answer: "Yes. Paste any plain text: source code, JSON, config files, logs or lists. For JSON specifically, the JSON Diff tool compares structure rather than text, which is better when key order changed but values did not." },
+      { question: "What does ignore whitespace do?", answer: "It treats lines that differ only in spaces or tabs as identical. Turn it on when one version was re-indented or copied through a tool that changed spacing, and you only care about real content changes." },
+      { question: "Can you show an example?", answer: "Say the original reads 'The meeting is on Tuesday at 10.' and the changed version reads 'The meeting is on Wednesday at 10. Bring the report.' The checker marks that line as changed and highlights just 'Tuesday' in the original and 'Wednesday. Bring the report.' in the new version, so you see exactly what was edited without re-reading both texts. Added lines show green, removed lines show red, and the counts at the top summarise the whole comparison." },
+      { question: "Is there a size limit?", answer: "There is no upload limit because nothing is uploaded. Typical documents and code files compare instantly. If two very large texts differ in almost every line, the comparison can exceed what a browser tab can diff in one pass; the tool then asks you to compare smaller sections at a time instead of freezing." },
+      { question: "Are my texts uploaded anywhere?", answer: "No. The comparison runs entirely in your browser. Neither text is sent to a server, which makes the tool safe for contracts, drafts and private documents." },
+    ],
+    related: ["word-counter", "case-converter", "lorem-ipsum-generator", "url-encoder-decoder"],
   },
   // ════════════════════════ DEVELOPER TOOLS ════════════════════════
   {
