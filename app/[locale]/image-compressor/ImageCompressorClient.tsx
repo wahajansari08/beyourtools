@@ -32,7 +32,11 @@ export default function ImageCompressorClient() {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
   const [quality, setQuality] = useState(80);
-  const [format, setFormat] = useState<Format>("image/jpeg");
+  // WebP by default: measured 2026-12-21, WebP at quality 80 is roughly half
+  // the size of JPEG at quality 80 at near-identical quality on photos, and
+  // on screenshots JPEG output can be larger than the original PNG while
+  // WebP still shrinks it. JPEG/PNG remain one tap away.
+  const [format, setFormat] = useState<Format>("image/webp");
   const [maxDim, setMaxDim] = useState(0);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{
@@ -74,6 +78,16 @@ export default function ImageCompressorClient() {
       canvas.height = h;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+      // High-quality resampling when downscaling; the canvas default is
+      // noticeably softer on large reductions.
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      if (format === "image/jpeg") {
+        // JPEG has no transparency: without this, transparent areas of a
+        // PNG/WebP source come out black instead of white.
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+      }
       ctx.drawImage(image, 0, 0, w, h);
       canvas.toBlob(
         (blob) => {
@@ -138,6 +152,11 @@ export default function ImageCompressorClient() {
                   </button>
                 ))}
               </div>
+              {format === "image/webp" && (
+                <p className="mt-1.5 text-[11px]" style={{ color: "var(--text-subtle)" }}>
+                  WebP usually gives the smallest file at the same quality and opens in all modern browsers and apps.
+                </p>
+              )}
               {format === "image/png" && (
                 <p className="mt-1.5 text-[11px]" style={{ color: "var(--text-subtle)" }}>
                   PNG is lossless, so the quality slider doesn&apos;t apply - use max dimension or switch to WebP for smaller files.
@@ -198,6 +217,15 @@ export default function ImageCompressorClient() {
                 </p>
               </div>
             </div>
+
+            {result && result.size >= fileSize && fileSize > 0 && (
+              <p className="rounded-lg border px-3 py-2 text-xs font-medium" style={{ borderColor: "var(--accent)", color: "var(--text-secondary)", backgroundColor: "var(--bg-elevated)" }}>
+                This result is larger than your original.{" "}
+                {format !== "image/webp"
+                  ? "Try WebP, which usually compresses photos and screenshots much further than JPEG or PNG."
+                  : "Try a lower quality value or a smaller max dimension."}
+              </p>
+            )}
 
             {result && (
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
