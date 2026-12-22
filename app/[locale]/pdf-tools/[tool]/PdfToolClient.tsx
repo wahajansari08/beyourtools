@@ -10,6 +10,7 @@ const tools: Record<string, React.ComponentType> = {
   "pdf-to-png":           dynamic(() => import("./tools/PdfToPng")),
   "jpg-to-pdf":           dynamic(() => import("./tools/ImagesToPdf")),
   "png-to-pdf":           dynamic(() => import("./tools/ImagesToPdf")),
+  "image-to-pdf":         dynamic(() => import("./tools/ImageToPdf")),
   "pdf-to-text":          dynamic(() => import("./tools/PdfToText")),
   "pdf-to-json":          dynamic(() => import("./tools/PdfToJson")),
   "pdf-to-csv":           dynamic(() => import("./tools/PdfToCsv")),
