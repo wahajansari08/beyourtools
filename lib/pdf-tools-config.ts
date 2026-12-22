@@ -25,6 +25,17 @@ export interface PdfToolDef {
   icon: string;
   /** Optional per-tool FAQs, appended to the generic FAQ list and schema */
   faqs?: { question: string; answer: string }[];
+  /**
+   * Optional Accuracy First guide sections rendered on the tool page:
+   * direct answer, how it works, formats and limits, worked detail.
+   * Every claim must match actual tool behavior.
+   */
+  guide?: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+    links?: { label: string; href: string }[];
+  }[];
 }
 
 export const pdfTools: PdfToolDef[] = [
@@ -55,7 +66,7 @@ export const pdfTools: PdfToolDef[] = [
     icon: "📄",
     faqs: [
       { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five JPGs and you get a five page PDF, ready to download as a single file." },
-      { question: "Can I mix JPG and PNG images in one PDF?", answer: "No, this tool accepts JPG and JPEG files only. For PNG images, use the separate PNG to PDF tool, which works the same way." },
+      { question: "Can I mix JPG and PNG images in one PDF?", answer: "Not here: this tool accepts JPG and JPEG files only. To mix formats in one PDF, use the Image to PDF tool, which takes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG images together in one batch." },
       { question: "Does converting JPG to PDF change the image quality?", answer: "The images are placed into the PDF rather than recompressed from scratch, so what you see in the JPG is what ends up on the page. Very large photos still make a large PDF, so resize oversized images before converting if file size matters." },
     ],
   },
@@ -85,8 +96,69 @@ export const pdfTools: PdfToolDef[] = [
     icon: "📄",
     faqs: [
       { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five PNGs and you get a five page PDF, ready to download as a single file." },
-      { question: "Can I mix PNG and JPG images in one PDF?", answer: "No, this tool accepts PNG files only. For JPG images, use the separate JPG to PDF tool, which works the same way." },
+      { question: "Can I mix PNG and JPG images in one PDF?", answer: "Not here: this tool accepts PNG files only. To mix formats in one PDF, use the Image to PDF tool, which takes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG images together in one batch." },
       { question: "Will my PNG images lose quality in the PDF?", answer: "The images are placed into the PDF rather than recompressed from scratch, so what you see in the PNG is what ends up on the page. Very large screenshots still make a large PDF, so resize oversized images before converting if file size matters." },
+    ],
+  },
+  {
+    slug: "image-to-pdf",
+    name: "Image to PDF",
+    description: "Combine images of any format into one PDF. Mix JPG, PNG, WebP, GIF, BMP, AVIF, and SVG files in a single batch, reorder them, and choose fit-to-image, A4, or Letter pages.",
+    category: "Convert",
+    engine: "jspdf",
+    accept: ".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/svg+xml",
+    inputLabel: "Image File(s)",
+    icon: "🖼",
+    faqs: [
+      { question: "Which image formats can I turn into a PDF here?", answer: "JPG, PNG, WebP, GIF, BMP, AVIF, and SVG, mixed together in one batch. The tool uses your browser's own image decoder, so a format works exactly when your browser can display it: AVIF and SVG support varies a little between browsers. HEIC and HEIF photos from iPhones and TIFF files have no browser decoder, so they are reported as skipped instead of failing the whole batch. Convert those to JPG first, then add them here." },
+      { question: "Can I mix different image formats in one PDF?", answer: "Yes, that is the point of this tool. Drop JPG photos, PNG screenshots, and WebP downloads together, drag the order right with the move buttons, and download one PDF with one page per image. The separate JPG to PDF and PNG to PDF tools accept one format only." },
+      { question: "What page size does the PDF use?", answer: "Your choice. Fit to image makes each page exactly the size of its image, which suits photos and screenshots. A4 and Letter put every image on a standard page, scaled to fit and centred, which suits printing and documents. Orientation can follow each image automatically or stay portrait or landscape, and margins can be none, small (10 mm), or large (20 mm)." },
+      { question: "Will my images lose quality in the PDF?", answer: "Images are embedded at full resolution, never resized down. PNG, GIF, and SVG images are embedded as PNG so transparency and crisp edges survive. JPG, WebP, BMP, and AVIF images are embedded as high-quality JPEG (quality 92), which is visually identical for photos and keeps the PDF far smaller than embedding raw pixels. If you need a bit-exact copy of a JPG, keep the original file alongside the PDF." },
+      { question: "What happens to an animated GIF or a transparent PNG?", answer: "An animated GIF contributes its first frame, because a PDF page is a still image. A transparent PNG keeps its transparency in the PDF, so it shows whatever is behind it in your PDF viewer, usually white. Transparent WebP images are flattened onto white, because they are embedded as JPEG." },
+      { question: "Are my images uploaded to a server?", answer: "No. Decoding, page layout, and PDF building all happen in your browser memory with the jsPDF library. Your images never leave your device, which makes the tool safe for ID scans, receipts, and other private documents." },
+    ],
+    guide: [
+      {
+        heading: "Convert any image to PDF, mixed formats included",
+        paragraphs: [
+          "Image to PDF turns a batch of images into a single PDF document, one image per page, entirely inside your browser. Unlike the JPG to PDF and PNG to PDF tools, which each accept one format only, this tool takes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG files together in one batch. That matches how real folders look: phone photos next to screenshots next to downloaded WebP images, all ending up in one document in the order you choose.",
+          "Nothing is uploaded. Your browser decodes each image, lays out the pages, and builds the PDF in local memory with the jsPDF library, so ID scans, receipts, signed forms, and other private images never leave your device.",
+        ],
+      },
+      {
+        heading: "How it works",
+        paragraphs: [
+          "Drop your images into the tool, or click to browse. You can add more files in further batches; every file appears in a numbered list with a thumbnail. Use the up and down buttons to set the page order and the cross button to remove a file, then choose a page size and margin and click Convert. One progress bar tracks the whole job from 0 to 100 percent, however many files you added, and the finished PDF downloads as images-to-pdf.pdf.",
+        ],
+        bullets: [
+          "One page per image, in the exact order of your list.",
+          "Fit to image: each page is sized to its image at 96 dpi, so a 1200 x 800 photo becomes a 317.5 x 211.7 mm landscape page with no cropping and no white borders.",
+          "A4 or Letter: every image is scaled to fit a standard page and centred, with automatic orientation per image or fixed portrait or landscape.",
+          "Margins: none, small (10 mm), or large (20 mm), applied on every page.",
+          "Phone photos keep their correct orientation: EXIF rotation is applied during decoding, so portrait photos do not end up sideways.",
+        ],
+      },
+      {
+        heading: "Formats, quality, and honest limits",
+        paragraphs: [
+          "The tool uses your browser's own image decoder, so a format works exactly when your browser can display it. JPG, PNG, WebP, GIF, and BMP decode in every modern browser. AVIF works in Chrome, Edge, and Firefox, and in Safari 16 and later. SVG files render at their declared size; an SVG with no width or height in its markup may come out small, so export it at a large size first if that happens.",
+          "Images are embedded at full resolution and are never resized down. PNG, GIF, and SVG images are embedded as PNG, which keeps transparency and crisp text edges. JPG, WebP, BMP, and AVIF images are embedded as high-quality JPEG at quality 92, visually identical for photographs and far smaller than embedding raw pixels. A transparent WebP is flattened onto white, because JPEG has no transparency. An animated GIF contributes its first frame only, because a PDF page is a still image.",
+          "HEIC and HEIF photos, the default format on iPhones, cannot be decoded by any browser, and neither can TIFF, PSD, or camera RAW files. Those files are named in a skipped-files message instead of failing the whole batch. Convert them to JPG first, then add them here. Very large batches are limited by your device memory rather than by an upload cap: dozens of full-size phone photos work on a typical laptop, while hundreds may need splitting into two PDFs and joining them with Merge PDF.",
+        ],
+        links: [
+          { label: "JPG to PDF", href: "/image-converter/jpg-to-pdf" },
+          { label: "PNG to PDF", href: "/image-converter/png-to-pdf" },
+          { label: "Merge PDF", href: "/pdf-tools/merge-pdf" },
+          { label: "PDF to JPG", href: "/pdf-tools/pdf-to-jpg" },
+          { label: "Image Compressor", href: "/image-compressor" },
+        ],
+      },
+      {
+        heading: "Worked example: receipts into one document",
+        paragraphs: [
+          "Say you have six expense receipts: four JPG photos from your phone at 3024 x 4032 pixels, one PNG screenshot of a booking confirmation, and one WebP download from a hotel site. Drop all six in, order them by date with the move buttons, choose A4 with small margins and automatic orientation, and convert. The four portrait photos each fill an A4 portrait page, the screenshot and the WebP scale to fit their pages, and you download one six-page PDF ready to attach to an expense claim. Choose Fit to image instead and each page matches its source exactly, which keeps small screenshots readable at their native size but gives a document whose pages all differ in size. For printing or submitting, A4 is the safer choice; for archiving photos, Fit to image preserves the most.",
+        ],
+      },
     ],
   },
   {
@@ -272,7 +344,7 @@ export const pdfTools: PdfToolDef[] = [
       { question: "Can I merge only some pages from each PDF?", answer: "Yes. Expand a file to pick individual pages, include or exclude them, and merge just the pages you chose. A single file can even be merged on its own, which is a handy way to extract a page selection into a new document." },
       { question: "Does merging change the order of my files?", answer: "No, files merge in the order you arrange them, and you can reorder them before merging or sort them A to Z. Check the order in the list before you click merge, because the merged document keeps exactly that sequence." },
       { question: "Will merging reduce the quality of my PDFs?", answer: "No. Merging copies whole pages into a new document without re-encoding them, so text, images, and formatting come out exactly as they were. A merged file is larger because it contains more pages, not because anything was degraded." },
-      { question: "Can I merge PDF and JPG files together?", answer: "Not in one step: this tool only takes PDF files. Convert each JPG to a PDF first with the JPG to PDF tool, which takes JPG and JPEG files only and makes one page per image, then add those PDFs to the merge list in the order you want them. Our blog guide How to Merge PDF and JPG Files into One PDF walks through the full workflow, including the PNG version of the same trick." },
+      { question: "Can I merge PDF and JPG files together?", answer: "Not in one step: this tool only takes PDF files. Convert the images to a PDF first with the Image to PDF tool, which mixes JPG, PNG, WebP, and other formats into one PDF with one page per image, then add that PDF to the merge list in the position you want. Our blog guide How to Merge PDF and JPG Files into One PDF walks through the full workflow, including the PNG version of the same trick." },
     ],
   },
   {

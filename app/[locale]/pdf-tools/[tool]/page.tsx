@@ -173,6 +173,36 @@ export default async function Page({ params }: Props) {
           </ol>
         </section>
 
+        {/* Accuracy First guide sections (per-tool, verified copy) */}
+        {def.guide?.map((section) => (
+          <section key={section.heading} className="mt-10 space-y-3">
+            <h2 className="font-display text-lg font-semibold" style={{ color: "var(--text-primary)" }}>
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((para) => (
+              <p key={para.slice(0, 40)} className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                {para}
+              </p>
+            ))}
+            {section.bullets && (
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                {section.bullets.map((b) => (
+                  <li key={b.slice(0, 40)}>{b}</li>
+                ))}
+              </ul>
+            )}
+            {section.links && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {section.links.map((l) => (
+                  <Btn key={l.href} variant="pill" href={l.href}>
+                    {l.label}
+                  </Btn>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
         {def.slug.includes("metadata") && (
           <section className="mt-10 space-y-3 rounded-xl border p-5 sm:p-6" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-surface)" }}>
             <h2 className="font-display text-lg font-semibold" style={{ color: "var(--text-primary)" }}>
