@@ -101,6 +101,9 @@ export default async function ImageConverterHub() {
               </Btn>
             );
           })}
+            <Btn variant="pill" href="/pdf-tools/image-to-pdf">
+              Image to PDF
+            </Btn>
         </div>
       </div>
 

@@ -102,6 +102,18 @@ function RelatedConversions({ route }: { route: ConversionRoute }) {
           </div>
         </div>
       )}
+      {route.to === "pdf" && (
+        <div>
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-subtle)" }}>
+            Mixed formats in one PDF
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            <Btn variant="pill" href="/pdf-tools/image-to-pdf">
+              Image to PDF
+            </Btn>
+          </div>
+        </div>
+      )}
       {sameTo.length > 0 && (
         <div>
           <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-subtle)" }}>

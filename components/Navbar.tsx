@@ -66,6 +66,7 @@ const TOOL_CATEGORY_DEFS: {
       { label: "Merge PDF",                href: "/pdf-tools/merge-pdf" },
       { label: "Split PDF",                href: "/pdf-tools/split-pdf" },
       { label: "PDF to JPG",               href: "/pdf-tools/pdf-to-jpg" },
+      { label: "Image to PDF",             href: "/pdf-tools/image-to-pdf" },
       { label: "Compress PDF",             href: "/pdf-tools/pdf-compressor" },
       { label: "Protect PDF",              href: "/pdf-tools/protect-pdf" },
     ],

@@ -15,13 +15,13 @@ const __enMetadata: Metadata = {
   openGraph: {
     type: "website", url: `${SITE.url}/pdf-tools`,
     title: "PDF Tools - Free Online PDF Editor & Tools | BeYourTools",
-    description: "30 PDF tools in your browser - merge, split, compress, convert and more. No upload required.",
+    description: "31 PDF tools in your browser - merge, split, compress, convert and more. No upload required.",
     images: [{ url: `${SITE.url}/og-default.png`, width: 1200, height: 630, alt: "PDF Tools" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "PDF Tools - Free Online PDF Editor & Converter | BeYourTools",
-    description: "30 free PDF tools - merge, split, compress, protect and more. No upload needed.",
+    description: "31 free PDF tools - merge, split, compress, protect and more. No upload needed.",
     site: "@beyourtools",
     images: [`${SITE.url}/og-default.png`],
   },
@@ -85,7 +85,7 @@ export default async function PdfToolsHub() {
       <div className="mb-10">
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-subtle)" }}>Popular PDF Tools</h2>
         <div className="flex flex-wrap gap-2">
-          {["pdf-to-jpg","jpg-to-pdf","merge-pdf","split-pdf","pdf-compressor","protect-pdf","pdf-to-text","rotate-pdf"].map((slug) => {
+          {["pdf-to-jpg","image-to-pdf","jpg-to-pdf","merge-pdf","split-pdf","pdf-compressor","protect-pdf","pdf-to-text","rotate-pdf"].map((slug) => {
             const tool = pdfTools.find((t) => t.slug === slug);
             if (!tool) return null;
             return (
@@ -107,7 +107,7 @@ export default async function PdfToolsHub() {
           {pdfToolCategories.map((cat) => {
             const catTools = pdfToolsByCategory(cat);
             const META: Record<string, { icon: string; desc: string; color: string; bg: string; border: string }> = {
-              "Convert":             { icon: "⇄", desc: "PDF to JPG, PNG, text, and more. JPG, PNG to PDF.", color: "var(--accent-text)",        bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
+              "Convert":             { icon: "⇄", desc: "PDF to JPG, PNG, text, and more. Image, JPG, PNG to PDF.", color: "var(--accent-text)",        bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
               "Edit & Organize":     { icon: "✏️", desc: "Merge, split, rotate, reorder, and watermark PDFs.", color: "var(--accent-text)", bg: "color-mix(in srgb,var(--accent) 10%,transparent)", border: "color-mix(in srgb,var(--accent) 30%,transparent)" },
               "Security":            { icon: "🔒", desc: "Protect with passwords or remove existing encryption.", color: "var(--coral)",    bg: "color-mix(in srgb,var(--coral) 10%,transparent)",  border: "color-mix(in srgb,var(--coral) 30%,transparent)"  },
               "Extract & Analyze":   { icon: "🔍", desc: "Extract text, images, metadata, and page details.",    color: "var(--accent-text)",       bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
