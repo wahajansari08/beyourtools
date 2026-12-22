@@ -205,7 +205,7 @@
     "faqs": [
       {
         "question": "Are these finance calculators free to use?",
-        "answer": "Yes - all 42 finance tools are completely free with no sign-up, no account, and no usage limits."
+        "answer": "Yes - all 44 finance tools are completely free with no sign-up, no account, and no usage limits."
       },
       {
         "question": "Do these calculators send my data anywhere?",
@@ -637,7 +637,7 @@
         {
           "label": "Financial & Business Calculators",
           "href": "/finance-tools",
-          "count": "42 Finance Tools",
+          "count": "44 Finance Tools",
           "desc": "Calculate loan payments, payoff dates, interest, and profit margins. Plan your budget, compare debts, and estimate your take-home paycheck.",
           "icon": "💰",
           "iconBg": "color-mix(in srgb, #10b981 15%, transparent)",

@@ -1,5 +1,5 @@
 /**
- * Finance Tools configuration - all 40 tools, 7 clusters.
+ * Finance Tools configuration - all 44 tools, 7 clusters.
  * Used by the hub page, cluster pages, sitemap, search index, and related-tools components.
  */
 
@@ -195,6 +195,14 @@ export const financeTools: FinanceTool[] = [
     icon: "📅",
     keywords: ["amortization", "schedule", "loan", "principal", "interest breakdown"],
   },
+  {
+    slug: "mortgage-calculator",
+    name: "Mortgage Calculator",
+    description: "Estimate your monthly mortgage payment with principal, interest, property tax, insurance, PMI and HOA dues, plus a year-by-year amortization breakdown.",
+    cluster: "Loans",
+    icon: "🏠",
+    keywords: ["mortgage", "home loan", "monthly payment", "house payment", "piti", "down payment"],
+  },
 
   // ── Debt & Credit ─────────────────────────────────────────────────────────
   {
@@ -320,6 +328,14 @@ export const financeTools: FinanceTool[] = [
     cluster: "Tax & Pricing",
     icon: "➖",
     keywords: ["tax exclusive", "net price", "remove tax", "vat exclusive", "pre-tax price"],
+  },
+  {
+    slug: "tip-calculator",
+    name: "Tip Calculator",
+    description: "Work out the tip on any bill, split the total fairly between any number of people, and round up to clean amounts.",
+    cluster: "Tax & Pricing",
+    icon: "🍽️",
+    keywords: ["tip", "gratuity", "split bill", "bill splitter", "restaurant tip", "tip percentage"],
   },
 
   // ── Marketing & ROI ───────────────────────────────────────────────────────
