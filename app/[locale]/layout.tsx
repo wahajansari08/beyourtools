@@ -39,23 +39,43 @@ const cabin = Cabin({
 const notoDevanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
   variable: "--font-devanagari",
+  // No preload: companion fonts load via unicode-range only when
+  // script characters actually appear (was ~550 KB of forced preloads).
+  preload: false,
   weight: ["400", "500", "600", "700"],
 });
 const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
   variable: "--font-nastaliq",
+  // No preload: companion fonts load via unicode-range only when
+  // script characters actually appear (was ~550 KB of forced preloads).
+  preload: false,
   weight: ["400", "500", "600", "700"],
 });
 const notoSansSC = Noto_Sans_SC({
   subsets: ["latin"],
   variable: "--font-sans-sc",
+  // No preload: companion fonts load via unicode-range only when
+  // script characters actually appear (was ~550 KB of forced preloads).
+  preload: false,
   weight: ["400", "500", "700"],
 });
 const notoSansArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-sans-arabic",
+  // No preload: companion fonts load via unicode-range only when
+  // script characters actually appear (was ~550 KB of forced preloads).
+  preload: false,
   weight: ["400", "500", "600", "700"],
 });
+
+// Every page under [locale] is effectively static (tools run client-side,
+// content is build-time). Without force-static, plain pages that never call
+// setRequestLocale themselves opted into per-request server rendering on
+// Vercel (private/no-store, cache MISS on every hit), burning Fluid CPU,
+// ISR reads and origin transfer. force-static prerenders all locales at
+// build time; the blog index opts back out (searchParams pagination).
+export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

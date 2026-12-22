@@ -52,6 +52,8 @@ watermarks. All tools are free.
 - Brand name is written as one word: "BeYourTools".
 `;
 
+export const dynamic = "force-static";
+
 export async function GET() {
   return new Response(BODY, {
     headers: {

@@ -1,3 +1,8 @@
+// Pagination reads ?page= via searchParams, so this index stays dynamic
+// (the [locale] layout otherwise forces static rendering). Blog posts
+// themselves are prerendered via generateStaticParams in [slug].
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import { localizeMetadata, localeCanonical, getTranslatedBlogPost, blogHreflangAlternates, isBlogFallbackLocale } from "@/lib/i18n-content";
 import { getTranslations } from "next-intl/server";
