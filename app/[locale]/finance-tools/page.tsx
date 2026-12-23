@@ -23,9 +23,9 @@ import {
 import Btn from "@/components/Btn";
 
 const __enMetadata: Metadata = {
-  title: "Finance Calculators - 40 Free Online Tools | BeYourTools",
+  title: "Finance Calculators - 45 Free Online Tools | BeYourTools",
   description:
-    "40 free browser-based finance calculators for profit margins, loan payments, debt payoff, savings, and taxes. 100% private, no sign-up.",
+    "45 free browser-based finance calculators for profit margins, loan payments, debt payoff, savings, and taxes. 100% private, no sign-up.",
   keywords:
     "finance calculators, loan calculator, profit margin calculator, ROI calculator, savings calculator, debt payoff calculator, salary calculator, tax calculator",
   alternates: { canonical: `${SITE.url}/finance-tools` },
@@ -35,13 +35,13 @@ const __enMetadata: Metadata = {
     url: `${SITE.url}/finance-tools`,
     title: "Finance Calculators - Free Online Tools | BeYourTools",
     description:
-      "40 free browser-based finance calculators for business, loans, debt, savings, tax, and more. Everything runs privately in your browser.",
+      "45 free browser-based finance calculators for business, loans, debt, savings, tax, and more. Everything runs privately in your browser.",
     images: [{ url: `${SITE.url}/og-default.png`, width: 1200, height: 630, alt: "Finance Tools" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Finance Calculators - Free Online Tools | BeYourTools",
-    description: "40 free finance calculators - loans, margins, savings, debt, ROI, taxes and more.",
+    description: "45 free finance calculators - loans, margins, savings, debt, ROI, taxes and more.",
     site: "@beyourtools",
     images: [`${SITE.url}/og-default.png`],
   },

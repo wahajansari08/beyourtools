@@ -69,23 +69,23 @@
   },
   "pdf-tools": {
     "title": "PDF Tools",
-    "intro": "Everything you need to work with PDFs - convert, edit, compress, protect and more. Most tools run entirely in your browser with no file upload required.",
+    "intro": "Convert, edit, compress and protect PDFs. 24 of the 31 tools run entirely in your browser with no file upload; the other 7 explain the limit and point to free methods that can do the job.",
     "faqs": [
       {
         "question": "How do I merge PDF files for free?",
-        "answer": "Use our free PDF Merge tool - upload multiple PDFs, reorder them, and download the merged file. No account needed and files never leave your browser."
+        "answer": "Use our free Merge PDF tool: add multiple PDFs, reorder them, and download the merged file. No account needed and files never leave your browser."
       },
       {
         "question": "How do I compress a PDF?",
-        "answer": "Our PDF Compressor re-serialises the PDF's internal object streams, typically reducing size by 10–40% for standard PDFs without quality loss."
+        "answer": "Our PDF Compressor re-serialises the PDF's internal object streams. It does not downsample images, so savings are modest and unpredictable, and some files barely shrink. For a photo-heavy PDF, reducing the images before making the PDF usually helps more."
       },
       {
         "question": "How do I password-protect a PDF?",
-        "answer": "Our PDF Protect tool adds AES-256 encryption. Enter a user password, upload your PDF, and download the protected version instantly."
+        "answer": "Our PDF Protect tool adds AES-256 encryption. Enter a user password, add your PDF, and download the protected version. The password is never sent anywhere, and there is no recovery if you forget it."
       },
       {
         "question": "Is it safe to use online PDF tools?",
-        "answer": "With BeYourTools, your PDF files never leave your device. All processing happens locally in your browser - nothing is uploaded to any server."
+        "answer": "For the 24 browser-based tools here, your PDF files never leave your device: processing happens locally in your browser and nothing is uploaded to any server. The 7 explained tools point to external methods, which may upload your file, so check their terms first."
       },
       {
         "question": "Can I convert a PDF table to Excel on this site?",
@@ -205,7 +205,7 @@
     "faqs": [
       {
         "question": "Are these finance calculators free to use?",
-        "answer": "Yes - all 44 finance tools are completely free with no sign-up, no account, and no usage limits."
+        "answer": "Yes - all 45 finance tools are completely free with no sign-up, no account, and no usage limits."
       },
       {
         "question": "Do these calculators send my data anywhere?",
@@ -637,7 +637,7 @@
         {
           "label": "Financial & Business Calculators",
           "href": "/finance-tools",
-          "count": "44 Finance Tools",
+          "count": "45 Finance Tools",
           "desc": "Calculate loan payments, payoff dates, interest, and profit margins. Plan your budget, compare debts, and estimate your take-home paycheck.",
           "icon": "💰",
           "iconBg": "color-mix(in srgb, #10b981 15%, transparent)",

@@ -1,5 +1,5 @@
 /**
- * Finance Tools configuration - all 44 tools, 7 clusters.
+ * Finance Tools configuration - all 45 tools, 7 clusters.
  * Used by the hub page, cluster pages, sitemap, search index, and related-tools components.
  */
 
@@ -270,6 +270,14 @@ export const financeTools: FinanceTool[] = [
     cluster: "Savings & Interest",
     icon: "🎯",
     keywords: ["savings goal", "monthly savings", "target", "future value", "deadline"],
+  },
+  {
+    slug: "compound-interest-calculator",
+    name: "Compound Interest Calculator",
+    description: "Calculate how a principal plus monthly contributions grows with compound interest, with future value, interest earned, effective annual rate and a yearly breakdown.",
+    cluster: "Savings & Interest",
+    icon: "🌱",
+    keywords: ["compound interest", "compound interest calculator", "future value", "monthly contributions", "effective annual rate", "investment growth"],
   },
   {
     slug: "simple-interest-calculator",
