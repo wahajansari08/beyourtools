@@ -50,8 +50,8 @@ export const pdfTools: PdfToolDef[] = [
     inputLabel: "PDF File",
     icon: "🖼",
     faqs: [
-      { question: "Do I get one JPG per page?", answer: "Yes. Every page of your PDF is rendered as its own JPG, and each one downloads separately, named after the original file with a page number, so a 12 page PDF gives you 12 JPGs you can use individually." },
-      { question: "Can I convert only some pages to JPG?", answer: "The tool renders every page, but you download only the pages you need. Open the PDF, let it render, then download just the page JPGs you want and ignore the rest." },
+      { question: "Do I get one JPG per page?", answer: "Yes. Every page of your PDF is rendered as its own JPG, and each one downloads separately, named after the original file with a page number, so a 12 page PDF gives you 12 JPGs you can use individually. There is no ZIP download, so a long PDF means downloading each page image one at a time." },
+      { question: "Can I convert only some pages to JPG?", answer: "The tool renders every page, but you download only the pages you need. Open the PDF, let it render, then download just the page JPGs you want and ignore the rest. Pages render at 1.5 times their PDF size, about 108 DPI, so an A4 page becomes roughly 892 x 1262 pixels, saved as JPEG at quality 92. There is no DPI or quality setting, which suits screen use and sharing rather than print." },
       { question: "Will the text in my PDF stay selectable in the JPG?", answer: "No. A JPG is a flat image, so text becomes pixels and is no longer selectable or searchable. If you need the text, keep the original PDF or use a text extraction tool instead." },
     ],
   },
@@ -65,9 +65,9 @@ export const pdfTools: PdfToolDef[] = [
     inputLabel: "JPG Image(s)",
     icon: "📄",
     faqs: [
-      { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five JPGs and you get a five page PDF, ready to download as a single file." },
+      { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five JPGs and you get a five page PDF, ready to download as a single file. Pages follow the order your file picker or drop provides, and this tool has no reorder controls, so use Image to PDF if you need to rearrange pages before converting." },
       { question: "Can I mix JPG and PNG images in one PDF?", answer: "Not here: this tool accepts JPG and JPEG files only. To mix formats in one PDF, use the Image to PDF tool, which takes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG images together in one batch." },
-      { question: "Does converting JPG to PDF change the image quality?", answer: "The images are placed into the PDF rather than recompressed from scratch, so what you see in the JPG is what ends up on the page. Very large photos still make a large PDF, so resize oversized images before converting if file size matters." },
+      { question: "Does converting JPG to PDF change the image quality?", answer: "Each JPG is decoded at full resolution and re-encoded as JPEG at quality 92 before it is placed on its own page, sized to the image at 96 DPI. That is visually close to the original for photos, but it is not a bit-exact copy of your file, so keep the original JPGs if exact bytes matter. Very large photos still make a large PDF." },
     ],
   },
   {
@@ -80,8 +80,8 @@ export const pdfTools: PdfToolDef[] = [
     inputLabel: "PDF File",
     icon: "🖼",
     faqs: [
-      { question: "Should I choose PDF to PNG or PDF to JPG?", answer: "Choose PNG when you need crisp edges, screenshots, diagrams, or text pages, since PNG is lossless. Choose JPG for photographs, where it gives a much smaller file at visually identical quality." },
-      { question: "Do I get one PNG per page?", answer: "Yes. Every page is rendered as its own PNG and each downloads separately, named after the original file with a page number." },
+      { question: "Should I choose PDF to PNG or PDF to JPG?", answer: "Choose PNG when you need crisp edges, screenshots, diagrams, or text pages, since the PNG encoding itself is lossless. Choose JPG for photographs, where it usually gives a much smaller file. Both tools render at the same fixed size, 1.5 times the PDF page size, about 108 DPI, so an A4 page becomes roughly 892 x 1262 pixels, and neither offers a DPI setting." },
+      { question: "Do I get one PNG per page?", answer: "Yes. Every page is rendered as its own PNG and each downloads separately, named after the original file with a page number. There is no ZIP download. Pages render on a white background, so transparent areas in the PDF do not become transparent PNG pixels." },
       { question: "Will a PNG of a scanned page be searchable text?", answer: "No. Like JPG, PNG is a flat image, so scanned text becomes pixels. The image will look identical to the page, but the words are not selectable until the page goes through OCR." },
     ],
   },
@@ -95,15 +95,15 @@ export const pdfTools: PdfToolDef[] = [
     inputLabel: "PNG Image(s)",
     icon: "📄",
     faqs: [
-      { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five PNGs and you get a five page PDF, ready to download as a single file." },
+      { question: "How many pages will my PDF have?", answer: "One page per image. Drop in five PNGs and you get a five page PDF, ready to download as a single file. Pages follow the order your file picker or drop provides, and this tool has no reorder controls, so use Image to PDF if you need to rearrange pages before converting." },
       { question: "Can I mix PNG and JPG images in one PDF?", answer: "Not here: this tool accepts PNG files only. To mix formats in one PDF, use the Image to PDF tool, which takes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG images together in one batch." },
-      { question: "Will my PNG images lose quality in the PDF?", answer: "The images are placed into the PDF rather than recompressed from scratch, so what you see in the PNG is what ends up on the page. Very large screenshots still make a large PDF, so resize oversized images before converting if file size matters." },
+      { question: "Will my PNG images lose quality in the PDF?", answer: "Each PNG is decoded at full resolution and embedded as PNG, so transparency and crisp edges survive and no JPEG artefacts are added. It is still a re-encoded copy rather than the original file bytes. Very large screenshots still make a large PDF, so resize oversized images before converting if file size matters." },
     ],
   },
   {
     slug: "image-to-pdf",
     name: "Image to PDF",
-    description: "Combine images of any format into one PDF. Mix JPG, PNG, WebP, GIF, BMP, AVIF, and SVG files in a single batch, reorder them, and choose fit-to-image, A4, or Letter pages.",
+    description: "Combine JPG, PNG, WebP, GIF, BMP, AVIF, and SVG images into one PDF. Mix Mix JPG, PNG, WebP, GIF, BMP, AVIF, and SVG files in a single batch, reorder them, and choose fit-to-image, A4, or Letter pages.",
     category: "Convert",
     engine: "jspdf",
     accept: ".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/svg+xml",
@@ -111,7 +111,7 @@ export const pdfTools: PdfToolDef[] = [
     icon: "🖼",
     faqs: [
       { question: "Which image formats can I turn into a PDF here?", answer: "JPG, PNG, WebP, GIF, BMP, AVIF, and SVG, mixed together in one batch. The tool uses your browser's own image decoder, so a format works exactly when your browser can display it: AVIF and SVG support varies a little between browsers. HEIC and HEIF photos from iPhones and TIFF files have no browser decoder, so they are reported as skipped instead of failing the whole batch. Convert those to JPG first, then add them here." },
-      { question: "Can I mix different image formats in one PDF?", answer: "Yes, that is the point of this tool. Drop JPG photos, PNG screenshots, and WebP downloads together, drag the order right with the move buttons, and download one PDF with one page per image. The separate JPG to PDF and PNG to PDF tools accept one format only." },
+      { question: "Can I mix different image formats in one PDF?", answer: "Yes, that is the point of this tool. Drop JPG photos, PNG screenshots, and WebP downloads together, set the order with the up and down move buttons, and download one PDF with one page per image. The separate JPG to PDF and PNG to PDF tools accept one format only." },
       { question: "What page size does the PDF use?", answer: "Your choice. Fit to image makes each page exactly the size of its image, which suits photos and screenshots. A4 and Letter put every image on a standard page, scaled to fit and centred, which suits printing and documents. Orientation can follow each image automatically or stay portrait or landscape, and margins can be none, small (10 mm), or large (20 mm)." },
       { question: "Will my images lose quality in the PDF?", answer: "Images are embedded at full resolution, never resized down. PNG, GIF, and SVG images are embedded as PNG so transparency and crisp edges survive. JPG, WebP, BMP, and AVIF images are embedded as high-quality JPEG (quality 92), which is visually identical for photos and keeps the PDF far smaller than embedding raw pixels. If you need a bit-exact copy of a JPG, keep the original file alongside the PDF." },
       { question: "What happens to an animated GIF or a transparent PNG?", answer: "An animated GIF contributes its first frame, because a PDF page is a still image. A transparent PNG keeps its transparency in the PDF, so it shows whatever is behind it in your PDF viewer, usually white. Transparent WebP images are flattened onto white, because they are embedded as JPEG." },
@@ -132,7 +132,7 @@ export const pdfTools: PdfToolDef[] = [
         ],
         bullets: [
           "One page per image, in the exact order of your list.",
-          "Fit to image: each page is sized to its image at 96 dpi, so a 1200 x 800 photo becomes a 317.5 x 211.7 mm landscape page with no cropping and no white borders.",
+          "Fit to image with no margin: each page is sized to its image at 96 dpi, so a 1200 x 800 photo becomes a 317.5 x 211.7 mm landscape page with no cropping and no white borders. Choosing a margin adds that margin around the image and enlarges the page by twice the margin in each direction.",
           "A4 or Letter: every image is scaled to fit a standard page and centred, with automatic orientation per image or fixed portrait or landscape.",
           "Margins: none, small (10 mm), or large (20 mm), applied on every page.",
           "Phone photos keep their correct orientation: EXIF rotation is applied during decoding, so portrait photos do not end up sideways.",
@@ -141,9 +141,9 @@ export const pdfTools: PdfToolDef[] = [
       {
         heading: "Formats, quality, and honest limits",
         paragraphs: [
-          "The tool uses your browser's own image decoder, so a format works exactly when your browser can display it. JPG, PNG, WebP, GIF, and BMP decode in every modern browser. AVIF works in Chrome, Edge, and Firefox, and in Safari 16 and later. SVG files render at their declared size; an SVG with no width or height in its markup may come out small, so export it at a large size first if that happens.",
+          "The tool uses your browser's own image decoder, so a format works exactly when your browser can display it. JPG, PNG, WebP, GIF, and BMP decode in every modern browser. AVIF support depends on the browser and its version, so test one file first if AVIF matters to you. SVG files render at their declared size; an SVG with no width or height in its markup may come out small, so export it at a large size first if that happens.",
           "Images are embedded at full resolution and are never resized down. PNG, GIF, and SVG images are embedded as PNG, which keeps transparency and crisp text edges. JPG, WebP, BMP, and AVIF images are embedded as high-quality JPEG at quality 92, visually identical for photographs and far smaller than embedding raw pixels. A transparent WebP is flattened onto white, because JPEG has no transparency. An animated GIF contributes its first frame only, because a PDF page is a still image.",
-          "HEIC and HEIF photos, the default format on iPhones, cannot be decoded by any browser, and neither can TIFF, PSD, or camera RAW files. Those files are named in a skipped-files message instead of failing the whole batch. Convert them to JPG first, then add them here. Very large batches are limited by your device memory rather than by an upload cap: dozens of full-size phone photos work on a typical laptop, while hundreds may need splitting into two PDFs and joining them with Merge PDF.",
+          "HEIC and HEIF photos, the default format on iPhones, cannot be decoded by any browser, and neither can TIFF, PSD, or camera RAW files. Those files are named in a skipped-files message instead of failing the whole batch. Convert them to JPG first, then add them here. Very large batches are limited by your device memory rather than by an upload cap, because every image is decoded at full resolution in the browser. If a very large batch fails or the tab runs out of memory, split it into smaller PDFs and join them with Merge PDF.",
         ],
         links: [
           { label: "JPG to PDF", href: "/image-converter/jpg-to-pdf" },
@@ -257,7 +257,7 @@ export const pdfTools: PdfToolDef[] = [
   {
     slug: "pdf-to-html",
     name: "PDF to HTML",
-    description: "Convert PDF text content to an HTML document.",
+    description: "Turn plain text stored literally in a PDF into a simple HTML page. PDFs with compressed page content may yield no text.",
     category: "Convert",
     engine: "pdf-lib",
     accept: ".pdf,application/pdf",
@@ -266,7 +266,7 @@ export const pdfTools: PdfToolDef[] = [
     faqs: [
       { question: "What does the HTML file look like?", answer: "A simple standalone page: the document title from the PDF metadata as the heading, a line saying how many pages the PDF has, and all the extracted text inside one preformatted block, in a Georgia serif font up to 800 pixels wide. There are no headings, images, links, or columns, because the tool only carries the plain text across, not the layout." },
       { question: "Will it keep the formatting, tables, or images from my PDF?", answer: "No. The output is the extracted text only, with no bold, headings, tables, or images. Multi-column pages can come out interleaved, with lines from the left and right columns mixed together. If you need the layout, convert to Word instead; if you need the words with their structure, try the PDF to JSON tool." },
-      { question: "Why is the text block empty when my PDF clearly has words?", answer: "The extractor reads text stored literally in the file. Most PDFs from Word, Chrome, and LibreOffice compress their page content, which this simple scan cannot read, so the tool reports no extractable text even though the words are visible in a viewer. The title and page count still come through, because those are read from the document structure. For those files, use a full PDF parser such as pdftotext or a PDF.js based extractor, which decompresses the content first." },
+      { question: "Why does the text block say no extractable text was found when my PDF clearly has words?", answer: "The extractor reads text stored literally in the file. Most PDFs from Word, Chrome, and LibreOffice compress their page content, which this simple scan cannot read, so the tool reports no extractable text even though the words are visible in a viewer. The title and page count still come through, because those are read from the document structure. For those files, use a full PDF parser such as pdftotext or a PDF.js based extractor, which decompresses the content first." },
     ],
   },
   {
@@ -279,7 +279,7 @@ export const pdfTools: PdfToolDef[] = [
     inputLabel: "HTML File",
     icon: "📄",
     faqs: [
-      { question: "What HTML can I convert?", answer: "Paste any HTML snippet into the editor, such as headings, paragraphs, lists, and tables, and the tool renders it the way a browser would, then saves it as an A4 PDF. The sample in the editor shows the format. Very heavy pages with large images or complex layout can render incompletely, because the renderer gives up after 5 seconds and saves what it has." },
+      { question: "What HTML can I convert?", answer: "Paste an HTML snippet into the editor, such as headings, paragraphs, lists, and tables, and the tool renders it in the page and saves it as an A4 PDF. The sample in the editor shows the format. This is a lightweight in-browser renderer, not a full print engine, so complex CSS, scripts, and external resources may render incompletely or not at all, and very heavy content can be cut short by a 5 second rendering timeout. Check the PDF before relying on it." },
       { question: "What page size does the PDF use?", answer: "A4, with 10 mm margins on every side and a layout width of 794 pixels, which is the width of an A4 page at 96 dots per inch. Long content flows onto extra pages automatically. If your HTML is designed for a wider screen, it is scaled to fit the 794-pixel width, so wide tables and images shrink to fit." },
       { question: "Can I upload an HTML file instead of pasting?", answer: "There is no file upload on this page. Open your .html file in a text editor, copy the contents, and paste them into the editor. The tool renders the pasted markup the same way, including style tags, and saves the result as document.pdf." },
     ],
@@ -287,7 +287,7 @@ export const pdfTools: PdfToolDef[] = [
   {
     slug: "pdf-to-text",
     name: "PDF to Text",
-    description: "Extract the plain text stored in a PDF file.",
+    description: "Extract plain text stored literally in a PDF file. PDFs with compressed page content may yield no text.",
     category: "Convert",
     engine: "pdf-lib",
     accept: ".pdf,application/pdf",
@@ -302,7 +302,7 @@ export const pdfTools: PdfToolDef[] = [
   {
     slug: "pdf-to-json",
     name: "PDF to JSON",
-    description: "Extract PDF structure and text into a JSON object.",
+    description: "Extract PDF metadata, page sizes, and any literally stored text into a JSON object. Compressed page content may yield no text.",
     category: "Convert",
     engine: "pdf-lib",
     accept: ".pdf,application/pdf",
@@ -310,14 +310,14 @@ export const pdfTools: PdfToolDef[] = [
     icon: "{ }",
     faqs: [
       { question: "What does the JSON contain?", answer: "One object with three parts: metadata (title, author, page count, and file size in bytes), a pages array with each page's number, width, height in points, and rotation, and the extracted text as a single string. The output is pretty printed with two-space indentation, ready to copy or download as a .json file." },
-      { question: "Why is the text field empty when the metadata and pages are there?", answer: "The text comes from the same plain-text scan as the PDF to Text tool, and it fails on the same files: most PDFs from Word, Chrome, and LibreOffice compress their page content, which the scan cannot read. The metadata and page sizes still come through, because those are read from the document structure, not from the page content." },
+      { question: "Why does the text field say no extractable text was found when the metadata and pages are there?", answer: "The text comes from the same plain-text scan as the PDF to Text tool, and it fails on the same files: most PDFs from Word, Chrome, and LibreOffice compress their page content, which the scan cannot read, so the text field holds that no-extractable-text message instead of your words. The metadata and page sizes still come through, because those are read from the document structure, not from the page content." },
       { question: "Does it split the text by page?", answer: "No. The text is one string for the whole document, not one entry per page. The pages array tells you each page's size and rotation, but not its words. If you need per-page text, use the PDF to Text tool and split the result yourself, or use a PDF.js based extractor that returns text per page." },
     ],
   },
   {
     slug: "pdf-to-csv",
     name: "PDF to CSV",
-    description: "Turn a PDF into a CSV file with one row per page, listing each page's size, rotation, and a text excerpt.",
+    description: "Turn a PDF into a CSV file with one row per page, listing each page's size, rotation, and a rough text excerpt. Compressed page content may yield no text.",
     category: "Convert",
     engine: "pdf-lib",
     accept: ".pdf,application/pdf",
@@ -326,7 +326,7 @@ export const pdfTools: PdfToolDef[] = [
     faqs: [
       { question: "Does this tool extract tables from my PDF?", answer: "No. The CSV has one row per page with the page number, width and height in points, rotation, and a text excerpt, so it is a page inventory with text, not a table extractor. If you need the numbers from a table, use the PDF to Text tool to get the plain text first, or a server-side table extractor such as Adobe Acrobat Online or iLovePDF PDF to Excel, which detect cell boundaries." },
       { question: "Is the text excerpt the actual text of that page?", answer: "Not always. The tool reads all the text out of the file first, then splits the lines evenly across the pages, so on a document where one page holds most of the words, the excerpts are assigned to the wrong pages. Treat the excerpt as a rough sample of the document, not as a per-page transcript. The page numbers, sizes, and rotations are exact, because those come from the document structure." },
-      { question: "Why does the text column say no extractable text was found when I can see words on the page?", answer: "The extractor reads text stored literally in the file. Most PDFs from Word, Chrome, and LibreOffice compress their page content, which this simple scan cannot read, so the tool reports no extractable text even though the words are visible in a viewer. The page sizes and rotations still come through. For those files, use a full PDF parser such as pdftotext or a PDF.js based extractor, which decompresses the content first." },
+      { question: "Why does the text column say no extractable text was found when I can see words on the page?", answer: "The extractor reads text stored literally in the file. Most PDFs from Word, Chrome, and LibreOffice compress their page content, which this simple scan cannot read, so the excerpt holds a no-extractable-text message, on the first row, even though the words are visible in a viewer. The page sizes and rotations still come through. For those files, use a full PDF parser such as pdftotext or a PDF.js based extractor, which decompresses the content first." },
     ],
   },
 
