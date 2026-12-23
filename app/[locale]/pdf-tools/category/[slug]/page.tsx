@@ -59,141 +59,141 @@ const CAT_META: Record<
 > = {
   "Convert": {
     description:
-      "Free online PDF converters. Convert PDFs to JPG, PNG, and text. Convert JPG, PNG, and HTML to PDF. All conversion runs in your browser with no upload.",
+      "Free PDF converters: PDF to JPG, PNG, text, JSON, CSV, and HTML, and JPG, PNG, mixed images, and HTML to PDF, in your browser with no upload. Word, Excel, and PowerPoint conversions are explained with free methods, because browsers cannot run them.",
     intro:
-      "These tools convert between PDF and other file formats. Whether you need to extract pages as images, create a PDF from photos, or get the text out of a document, each converter runs entirely in your browser.",
+      "These tools convert between PDF and other formats. Ten of the sixteen run entirely in your browser: PDF pages to JPG or PNG, images or HTML into a PDF, and plain text, JSON, CSV, or HTML out of a PDF. The six Word, Excel, and PowerPoint conversions cannot run reliably in a browser, so those pages explain the limit and link to free methods instead of pretending to convert.",
     faqs: [
       {
         question: "Can I convert a multi-page PDF to images?",
         answer:
-          "Yes. The PDF to JPG and PDF to PNG converters process every page of your PDF and produce a separate image for each page. You can download all images as a ZIP file or individually.",
+          "Yes. PDF to JPG and PDF to PNG render every page and give you a separate image download for each page, named after your file with a page number. There is no ZIP download, so a long PDF means downloading the page images one at a time, and you can skip pages you do not need.",
       },
       {
-        question: "What is the image quality of PDF to JPG conversion?",
+        question: "What resolution are PDF to JPG and PDF to PNG images?",
         answer:
-          "The conversion renders PDF pages at 150 DPI by default, which is suitable for screen use. For print-quality images you would need a higher DPI setting, which some tools offer.",
+          "Pages render at 1.5 times their PDF size, about 108 DPI, with no DPI setting to change. An A4 page (595 x 842 points) becomes roughly 892 x 1262 pixels. JPG pages are saved at quality 92 and PNG pages are lossless, both on a white background. That suits screen use and sharing rather than print.",
       },
       {
         question: "Can I combine multiple images into one PDF?",
         answer:
-          "Yes. The JPG to PDF and PNG to PDF tools accept multiple images and combine them into a single PDF, with one image per page. You can reorder images before generating the PDF.",
+          "Yes. Image to PDF mixes JPG, PNG, WebP, GIF, BMP, AVIF, and SVG files in one batch, lets you reorder them with move buttons, and offers fit-to-image, A4, or Letter pages. JPG to PDF and PNG to PDF each take one format only and keep the order your file picker or drop provides. Animated GIFs contribute their first frame, and HEIC or TIFF files cannot be decoded by the browser, so convert those to JPG first.",
       },
       {
-        question: "Does PDF to Text preserve formatting?",
+        question: "Does PDF to Text work on every PDF?",
         answer:
-          "PDF to Text extracts the raw text content from the PDF. Formatting, columns, and tables may not be perfectly preserved since text extraction ignores layout. For documents where layout matters, use PDF to JPG/PNG instead.",
+          "No, and the tool page says so plainly. PDF to Text, PDF to JSON, PDF to CSV, and PDF to HTML read text stored literally in the file. Most PDFs from Word, Chrome, and LibreOffice compress their page content, which this simple scan cannot read, so those tools report no extractable text even though the words are visible in a viewer. Scanned PDFs have no text layer at all and need OCR first. Formatting, columns, and tables are not preserved either way.",
       },
     ],
   },
   "Edit & Organize": {
     description:
-      "Free online PDF editor and organiser tools. Merge, split, rotate, reorder, watermark, and compress PDF files privately in your browser.",
+      "Free PDF editing tools that run in your browser: merge, split, extract or delete pages, rotate, watermark, compress, and inspect a PDF. No upload and no sign-up.",
     intro:
-      "Organise and modify PDF files without any desktop software. Combine multiple PDFs into one, split a large PDF into parts, rotate pages, add watermarks, and compress for sharing.",
+      "Organise and modify PDF files without desktop software and without uploading them. Combine PDFs or selected pages into one file, split a large PDF into ranges, remove or rotate pages, add a text watermark, re-save a file smaller where its structure allows, or inspect every page as thumbnails.",
     faqs: [
       {
         question: "How do I merge multiple PDFs into one?",
         answer:
-          "Use the Merge PDF tool. Upload two or more PDF files, arrange them in the order you want, and click Merge. The output is a single PDF with all pages combined in sequence.",
+          "Use Merge PDF. Add two or more PDF files, or a single file if you only want some of its pages, arrange the file order or sort A to Z, optionally tick individual pages per file, and merge. Pages are copied without re-encoding, so text and images keep their original quality, and nothing is uploaded.",
       },
       {
         question: "Can I split a PDF by page range?",
         answer:
-          "Yes. The Split PDF tool lets you define page ranges to extract as separate PDFs. For example, you can extract pages 1-5 as one file and pages 6-10 as another.",
+          "Yes. In Split PDF, type ranges such as 1-3, 5, 7-9 and each comma-separated group becomes its own file. Leave the box blank to split every page into its own file. Page numbers outside the document are ignored.",
       },
       {
-        question: "Does compressing a PDF reduce text quality?",
+        question: "Does compressing a PDF reduce quality?",
         answer:
-          "PDF compression primarily reduces the size of embedded images. Text and vector graphics are not affected by compression, so text remains sharp. Only image-heavy PDFs see significant size reduction.",
+          "No, because this compressor does not downsample images or re-encode pages. It re-serialises the document structure with object streams, which removes structural overhead. That also means savings are modest and unpredictable: a file that is already tightly packed may barely shrink, and the tool reports that honestly instead of promising a percentage. An optional setting also strips the standard metadata fields.",
       },
       {
         question: "Can I rotate individual pages in a PDF?",
         answer:
-          "Yes. The Rotate PDF tool lets you rotate individual pages or all pages by 90, 180, or 270 degrees. This is useful for correcting pages that were scanned in the wrong orientation.",
+          "Yes. Rotate PDF turns selected pages, or every page if you list none, by 90, 180, or 270 degrees. The angle adds to each page's existing rotation, and only the rotation setting changes, so content quality is untouched.",
       },
     ],
   },
   "Security": {
     description:
-      "Free online PDF security tools. Protect PDF files with a password, or remove password protection from a PDF you own. All processing is client-side.",
+      "Free PDF security tools in your browser: add AES-256 password protection to a PDF, or remove protection when you know the current password. Your file and password never leave your device.",
     intro:
-      "Add or remove password protection from PDF files entirely in your browser. The security tools use standard PDF encryption so the protection works in any PDF reader.",
+      "Add or remove password protection entirely in your browser. Protect PDF encrypts with AES-256 and fixed permission settings. Unlock PDF re-saves a document without encryption, but only when you supply its current password. Neither tool uploads your file or password.",
     faqs: [
       {
         question: "What type of encryption does Protect PDF use?",
         answer:
-          "The Protect PDF tool applies AES-128 or AES-256 encryption depending on the option selected. This is standard PDF password protection recognised by Adobe Acrobat and all major PDF readers.",
+          "AES-256, with no algorithm choice to make. Alongside the user password required to open the file, you may set a separate owner password; if you leave it blank it matches the user password. Protection strength still depends on the password itself, so use a long passphrase you do not reuse elsewhere.",
       },
       {
         question: "Can I remove the password from a PDF I own?",
         answer:
-          "Yes. The Unlock PDF tool removes the password from a PDF if you supply the correct password. It cannot bypass encryption without the password - it is a decryption tool, not a cracker.",
+          "Yes, if you know the current password. Unlock PDF loads the document with that password and re-saves it without encryption. It cannot recover or bypass a forgotten password, and a wrong password produces an error rather than a file.",
       },
       {
         question: "Does the password get sent to your server?",
         answer:
-          "No. All encryption and decryption happens in your browser using the pdf-lib library. Your password and file content never leave your device.",
+          "No. Encryption and decryption happen in your browser memory, and your password and file content never leave your device. That also means there is no recovery copy: if you lose the password to a protected file, keep the unprotected original somewhere safe.",
       },
       {
-        question: "Can I set different permissions (print, copy) on a protected PDF?",
+        question: "Can I choose print, copy, and editing permissions?",
         answer:
-          "Permission restrictions (preventing printing, copying, or editing) are part of the PDF security standard. The Protect PDF tool supports setting a user password for opening and an owner password for full access.",
+          "Not individually. Protect PDF applies a fixed set: low-resolution printing and accessibility access are allowed, while modifying, copying, annotating, form filling, and document assembly are turned off. Reader software is expected to honour these flags, but they are not a substitute for a strong opening password.",
       },
     ],
   },
   "Extract & Analyze": {
     description:
-      "Free online PDF extraction and analysis tools. Extract text, images, and metadata from PDF files. Analyse page count, file info, and document properties.",
+      "View or remove the standard metadata in a PDF, in your browser with no upload, and learn the free OCR options for scanned PDFs that have no text layer.",
     intro:
-      "These tools look inside PDF files and pull out the data you need, whether that is the raw text, embedded images, document metadata, or structural information.",
+      "These three pages cover what a PDF reveals about itself and what to do with a scan. PDF Metadata Viewer shows the standard document properties, PDF Metadata Remover clears them before you share a file, and PDF OCR explains why reading a scanned page cannot run reliably in a browser and links to free methods that can.",
     faqs: [
       {
-        question: "What metadata can be extracted from a PDF?",
+        question: "What metadata does the PDF Metadata Viewer show?",
         answer:
-          "PDF metadata includes the title, author, subject, keywords, creation date, modification date, PDF version, page count, and the application used to create or modify the file. The PDF Metadata Viewer displays all of this.",
+          "The standard document properties: title, author, subject, keywords, creator, and producer, plus creation and modification dates, page count, file size, and the PDF version header. A blank field means that property was never set in the file. Extended XMP packets are a separate layer and are not displayed.",
       },
       {
-        question: "Can I extract all images embedded in a PDF?",
+        question: "Can I extract the images embedded in a PDF here?",
         answer:
-          "Yes. The PDF image extractor identifies and saves all images embedded in the PDF as separate files. Images are extracted at their original resolution and format.",
+          "Not as original embedded files. There is no embedded-image extractor in this category. If you need pages as pictures, PDF to JPG or PDF to PNG in the Convert category renders each page as an image at about 108 DPI, which is a rendering of the page rather than the original image data stored inside it.",
       },
       {
         question: "How accurate is PDF text extraction?",
         answer:
-          "Text extraction accuracy depends on how the PDF was created. PDFs with real text content (not scanned images) extract perfectly. Scanned PDFs are images and do not contain machine-readable text without OCR processing.",
+          "It depends on how the PDF stores its text, and on this site it is deliberately limited. PDF to Text reads text stored literally in the file, so PDFs with compressed page content, which includes most files from Word, Chrome, and LibreOffice, report no extractable text. Scanned PDFs contain page images rather than text and need OCR first. Do not assume extracted text is complete without checking it against the page.",
       },
       {
-        question: "What does the PDF page count tool show?",
+        question: "What does PDF Metadata Remover clear, and what does it miss?",
         answer:
-          "It displays the total number of pages, the page dimensions, the PDF version, and whether the file is encrypted. This is useful for quickly inspecting a PDF before processing it.",
+          "It clears the standard properties, title, author, subject, keywords, creator, and producer, then re-saves the file. It does not explicitly remove extended XMP packets that some authoring tools embed. After cleaning, open the result in PDF Metadata Viewer and confirm the fields are empty before sharing.",
       },
     ],
   },
   "Repair & Compare": {
     description:
-      "Free online PDF repair and comparison tools. Repair corrupted or broken PDF files, and compare two PDF documents to find differences.",
+      "Re-save a damaged PDF that still loads so its structure is rebuilt, and compare two PDFs by page count, page size, rotation, title, author, and byte identity. Both run in your browser.",
     intro:
-      "When a PDF is corrupted or you need to find what changed between two versions of a document, these tools help you recover and audit your files without any software.",
+      "When a PDF will not open cleanly, or you need to know whether two copies really match, these two tools work on the file structure in your browser. Repair loads and re-saves a document, rebuilding its structure. Compare checks structural differences between two files. Neither reads or rewrites the words on the page.",
     faqs: [
       {
-        question: "What types of PDF corruption can be repaired?",
+        question: "What types of PDF damage can be repaired here?",
         answer:
-          "The PDF Repair tool can fix common issues such as missing cross-reference tables, incorrect object offsets, and truncated files. Severely corrupted files where the content itself is damaged may not be fully recoverable.",
+          "Only damage the parser can still load through. Repair PDF loads the document and re-saves it, which rebuilds the file structure and can fix files that fail over a damaged trailer or inconsistent internal references. If the file is too damaged to load, is truncated so content is missing, or is not a PDF at all, repair reports that it could not repair the file. It cannot reconstruct missing pages.",
       },
       {
         question: "How does PDF Compare work?",
         answer:
-          "PDF Compare renders both documents and highlights visual differences between matching pages. Added content, removed content, and changed text are shown in distinct colours so you can quickly review what changed.",
+          "It compares structure, not appearance. For each pair of pages it checks page size and rotation, and for the document it checks page count, title, author, and whether the two files are byte-for-byte identical. It does not render pages or highlight changed text, so an edited sentence on a page of the same size and rotation will not show up as a difference.",
       },
       {
         question: "Can I compare PDFs with different page counts?",
         answer:
-          "Yes. The comparison tool matches pages by position (page 1 vs page 1, page 2 vs page 2) and flags pages that exist in one document but not the other.",
+          "Yes. The page count difference is reported, and the pages both documents share are compared by position, page 1 against page 1 and so on, for size and rotation. Pages beyond the shorter document are not compared individually beyond that count difference.",
       },
       {
-        question: "Will repaired PDFs be identical to the originals?",
+        question: "Will a repaired PDF be identical to the original?",
         answer:
-          "The repair tool rebuilds the PDF structure around the content that is still readable. In most cases the output is visually identical to the original, but metadata or embedded elements that were in the corrupted sections may be lost.",
+          "Not necessarily, and identity is not the goal. The repaired file is a fresh re-save of whatever content could be loaded, downloaded with -repaired added to the name, and the tool reports its page count. Check that the repaired file opens and that its page count matches what you expect, and keep the damaged original until you have verified it.",
       },
     ],
   },
@@ -312,7 +312,14 @@ export default async function PdfCategoryPage({
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{m.intro}</p>
           <div className="mt-5 flex flex-wrap gap-4 text-xs" style={{ color: "var(--text-subtle)" }}>
-            {[`${catTools.length} tools`, "100% browser-based", "No upload required", "Free forever"].map((s) => (
+            {[
+              `${catTools.length} tools`,
+              `${catTools.filter((t) => t.engine !== "limited").length} run in your browser, no upload`,
+              ...(catTools.some((t) => t.engine === "limited")
+                ? [`${catTools.filter((t) => t.engine === "limited").length} explained, with free methods`]
+                : []),
+              "No sign-up",
+            ].map((s) => (
               <span key={s} className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: c.color }} />
                 {s}

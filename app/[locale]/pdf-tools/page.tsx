@@ -6,22 +6,26 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, softwareApplicationSchema, faqSchema, SITE, canonical } from "@/lib/seo";
 import Btn from "@/components/Btn";
 
+const PDF_TOTAL = pdfTools.length;
+const PDF_BROWSER = pdfTools.filter((t) => t.engine !== "limited").length;
+const PDF_LIMITED = PDF_TOTAL - PDF_BROWSER;
+
 const __enMetadata: Metadata = {
-  title: "PDF Tools - Free Online PDF Editor & Tools | BeYourTools",
-  description: "Free browser-based PDF tools. Merge, split, compress, rotate, watermark, protect, convert PDF to JPG/PNG/text - no upload, no sign-up, no watermark, 100% private.",
-  keywords: "merge PDF, split PDF, compress PDF, PDF to JPG, PDF to text, PDF watermark, protect PDF, free PDF tools, online PDF editor",
+  title: "PDF Tools - Free Online PDF Tools and Converters | BeYourTools",
+  description: `${PDF_TOTAL} free PDF tools: ${PDF_BROWSER} run in your browser with no upload or sign-up, including merge, split, compress, rotate, watermark, protect, and PDF to JPG, PNG, and text. ${PDF_LIMITED} conversions that browsers cannot run are explained honestly with free methods.`,
+  keywords: "merge PDF, split PDF, compress PDF, PDF to JPG, PDF to text, PDF watermark, protect PDF, free PDF tools, online PDF converter",
   alternates: { canonical: `${SITE.url}/pdf-tools` },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website", url: `${SITE.url}/pdf-tools`,
-    title: "PDF Tools - Free Online PDF Editor & Tools | BeYourTools",
-    description: "31 PDF tools in your browser - merge, split, compress, convert and more. No upload required.",
+    title: "PDF Tools - Free Online PDF Tools and Converters | BeYourTools",
+    description: `${PDF_TOTAL} PDF tools, ${PDF_BROWSER} of them in your browser with no upload: merge, split, compress, convert and more.`,
     images: [{ url: `${SITE.url}/og-default.png`, width: 1200, height: 630, alt: "PDF Tools" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PDF Tools - Free Online PDF Editor & Converter | BeYourTools",
-    description: "31 free PDF tools - merge, split, compress, protect and more. No upload needed.",
+    title: "PDF Tools - Free Online PDF Tools and Converters | BeYourTools",
+    description: `${PDF_TOTAL} free PDF tools, ${PDF_BROWSER} in your browser with no upload: merge, split, compress, protect and more.`,
     site: "@beyourtools",
     images: [`${SITE.url}/og-default.png`],
   },
@@ -47,7 +51,7 @@ export default async function PdfToolsHub() {
     ]),
     softwareApplicationSchema({
       name: "BeYourTools PDF Tools",
-      description: `${total} free browser-based PDF tools. Merge, split, compress, protect, watermark, and convert PDFs.`,
+      description: `${total} free PDF tools, ${browserCount} of which run in your browser. Merge, split, compress, protect, watermark, and convert PDFs.`,
       url: canonical("/pdf-tools"),
       category: "DeveloperApplication",
     }),
@@ -107,11 +111,11 @@ export default async function PdfToolsHub() {
           {pdfToolCategories.map((cat) => {
             const catTools = pdfToolsByCategory(cat);
             const META: Record<string, { icon: string; desc: string; color: string; bg: string; border: string }> = {
-              "Convert":             { icon: "⇄", desc: "PDF to JPG, PNG, text, and more. Image, JPG, PNG to PDF.", color: "var(--accent-text)",        bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
-              "Edit & Organize":     { icon: "✏️", desc: "Merge, split, rotate, reorder, and watermark PDFs.", color: "var(--accent-text)", bg: "color-mix(in srgb,var(--accent) 10%,transparent)", border: "color-mix(in srgb,var(--accent) 30%,transparent)" },
-              "Security":            { icon: "🔒", desc: "Protect with passwords or remove existing encryption.", color: "var(--coral)",    bg: "color-mix(in srgb,var(--coral) 10%,transparent)",  border: "color-mix(in srgb,var(--coral) 30%,transparent)"  },
-              "Extract & Analyze":   { icon: "🔍", desc: "Extract text, images, metadata, and page details.",    color: "var(--accent-text)",       bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
-              "Repair & Compare":    { icon: "⚙️", desc: "Repair corrupted PDFs and compare document versions.", color: "var(--accent-text)", bg: "color-mix(in srgb,var(--accent) 10%,transparent)", border: "color-mix(in srgb,var(--accent) 30%,transparent)" },
+              "Convert":             { icon: "⇄", desc: "PDF to JPG, PNG, text, JSON, CSV, and HTML, and images or HTML to PDF. Word, Excel, and PowerPoint routes explained.", color: "var(--accent-text)",        bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
+              "Edit & Organize":     { icon: "✏️", desc: "Merge, split, extract or delete pages, rotate, watermark, and compress PDFs.", color: "var(--accent-text)", bg: "color-mix(in srgb,var(--accent) 10%,transparent)", border: "color-mix(in srgb,var(--accent) 30%,transparent)" },
+              "Security":            { icon: "🔒", desc: "Add AES-256 password protection, or remove it when you know the current password.", color: "var(--coral)",    bg: "color-mix(in srgb,var(--coral) 10%,transparent)",  border: "color-mix(in srgb,var(--coral) 30%,transparent)"  },
+              "Extract & Analyze":   { icon: "🔍", desc: "View or remove PDF metadata, and learn the OCR options for scanned PDFs.",    color: "var(--accent-text)",       bg: "color-mix(in srgb,var(--accent-text) 10%,transparent)",   border: "color-mix(in srgb,var(--accent-text) 30%,transparent)"   },
+              "Repair & Compare":    { icon: "⚙️", desc: "Re-save damaged PDFs that still load, and compare page structure and metadata.", color: "var(--accent-text)", bg: "color-mix(in srgb,var(--accent) 10%,transparent)", border: "color-mix(in srgb,var(--accent) 30%,transparent)" },
             };
             const m = META[cat] ?? META["Convert"];
             const catSlug = cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -149,7 +153,9 @@ export default async function PdfToolsHub() {
           return (
             <section key={cat}>
               <div className="mb-3 flex items-center gap-2">
-                <h2 className="font-display text-base font-semibold" style={{ color: "var(--text-primary)" }}>{cat}</h2>
+                <h2 className="font-display text-base font-semibold" style={{ color: "var(--text-primary)" }}>
+                  <Link href={`/pdf-tools/category/${cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`} className="focus-ring rounded hover:underline">{cat}</Link>
+                </h2>
                 <span
                   className="rounded-full border px-2 py-0.5 text-[10px] font-medium"
                   style={{ borderColor: "var(--border-strong)", backgroundColor: "var(--bg-elevated)", color: "var(--text-subtle)" }}
@@ -200,8 +206,10 @@ export default async function PdfToolsHub() {
         style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-surface)", color: "var(--text-muted)" }}
       >
         <span className="font-semibold" style={{ color: "var(--text-secondary)" }}>About &quot;Limited&quot; tools: </span>
-        PDF ↔ Word, Excel, and PowerPoint conversions and OCR require server-side processing that browsers cannot provide.
-        Those tools display a clear explanation and suggest free desktop alternatives.
+        {browserCount} of the {total} tools above run entirely in your browser and never upload your file. The other {total - browserCount},
+        covering PDF to and from Word, Excel, and PowerPoint, plus OCR for scanned PDFs, cannot run reliably in a browser page.
+        Those pages do not convert your file. They explain the limit and link to free methods that can do the job, and those external
+        methods may upload your file, so check their terms before using them with private documents.
       </div>
     </div>
     </>
