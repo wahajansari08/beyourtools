@@ -12,22 +12,32 @@ const PAY_PERIODS: Record<PayPeriod, { label: string; perYear: number }> = {
   monthly:     { label: "Monthly",      perYear: 12 },
 };
 
-// 2024 federal tax brackets (single filer, annualised)
-function federalTax(annualIncome: number): number {
+// 2027 federal income tax, single filer (IRS Rev. Proc. 2026-35).
+// Taxable income is annual wages after pre-tax deductions, minus the
+// 2027 standard deduction of $16,600, then taxed through the brackets
+// below. For a standard Form W-4 this matches the IRS Publication 15-T
+// (2027) percentage method: its $8,600 worksheet adjustment plus the
+// $8,000 zero-rate band add up to the same $16,600.
+const STANDARD_DEDUCTION_2027 = 16600;
+const SOCIAL_SECURITY_WAGE_BASE_2027 = 192300; // SSA 2027 COLA fact sheet
+const ADDITIONAL_MEDICARE_THRESHOLD = 200000; // employer withholding trigger, not inflation indexed
+
+function federalTax(annualWages: number): number {
   const brackets = [
-    { limit: 11600,  rate: 0.10 },
-    { limit: 47150,  rate: 0.12 },
-    { limit: 100525, rate: 0.22 },
-    { limit: 191950, rate: 0.24 },
-    { limit: 243725, rate: 0.32 },
-    { limit: 609350, rate: 0.35 },
+    { limit: 12800,  rate: 0.10 },
+    { limit: 52025,  rate: 0.12 },
+    { limit: 109125, rate: 0.22 },
+    { limit: 208325, rate: 0.24 },
+    { limit: 264550, rate: 0.32 },
+    { limit: 661375, rate: 0.35 },
     { limit: Infinity, rate: 0.37 },
   ];
+  const taxableIncome = Math.max(0, annualWages - STANDARD_DEDUCTION_2027);
   let tax = 0;
   let prev = 0;
   for (const { limit, rate } of brackets) {
-    if (annualIncome <= prev) break;
-    tax += (Math.min(annualIncome, limit) - prev) * rate;
+    if (taxableIncome <= prev) break;
+    tax += (Math.min(taxableIncome, limit) - prev) * rate;
     prev = limit;
   }
   return tax;
@@ -65,8 +75,16 @@ export default function PaycheckClient() {
     const fedTaxAnnual = federalTax(taxableAnnual);
     const fedPerPaycheck = fedTaxAnnual / pp.perYear;
     const statePerPaycheck = (taxableAnnual * stateRate / 100) / pp.perYear;
-    const ssPerPaycheck = Math.min(grossPaycheck, (160200 / pp.perYear)) * 0.062;
-    const medicarePerPaycheck = grossPaycheck * 0.0145;
+    // FICA wages: health premiums paid through a cafeteria plan lower
+    // Social Security and Medicare wages, 401(k) contributions do not.
+    const ficaAnnual = Math.max(0, (grossPaycheck - healthPerPaycheck) * pp.perYear);
+    // Annual totals spread evenly over the year. In practice Social
+    // Security withholding stops once wages pass the wage base, and the
+    // extra 0.9% Medicare withholding starts only after wages pass
+    // $200,000, so individual late-year paychecks differ from this average.
+    const ssPerPaycheck = Math.min(ficaAnnual, SOCIAL_SECURITY_WAGE_BASE_2027) * 0.062 / pp.perYear;
+    const medicarePerPaycheck = (ficaAnnual * 0.0145
+      + Math.max(0, ficaAnnual - ADDITIONAL_MEDICARE_THRESHOLD) * 0.009) / pp.perYear;
 
     const totalDeductions = fedPerPaycheck + statePerPaycheck + ssPerPaycheck + medicarePerPaycheck + preTaxDeductions + otherPerPaycheck;
     const netPay = grossPaycheck - totalDeductions;
@@ -155,7 +173,7 @@ export default function PaycheckClient() {
               { label: "Federal Income Tax", value: -result.federalTax, type: "deduct" as const },
               { label: "State Income Tax", value: -result.stateTax, type: "deduct" as const },
               { label: "Social Security (6.2%)", value: -result.socialSecurity, type: "deduct" as const },
-              { label: "Medicare (1.45%)", value: -result.medicare, type: "deduct" as const },
+              { label: "Medicare (1.45%, plus 0.9% over $200,000)", value: -result.medicare, type: "deduct" as const },
             ].map(({ label, value, type }) => (
               <div key={label} className="flex items-center justify-between py-1.5 border-b"
                 style={{ borderColor: "var(--border)" }}>
@@ -173,7 +191,7 @@ export default function PaycheckClient() {
             </div>
           </div>
           <p className="text-[11px]" style={{ color: "var(--text-subtle)" }}>
-            ⚠ Estimate only - uses 2024 US federal brackets for single filers. Actual tax depends on filing status, W-4 elections, and deductions. Consult a tax professional for exact figures.
+            ⚠ Estimate only - uses 2027 US federal brackets and the $16,600 standard deduction for single filers, the 2027 Social Security wage base of $192,300, and your entered state rate. Social Security and extra Medicare amounts are yearly averages spread over each paycheck. Actual withholding depends on filing status, W-4 elections, and deductions. Consult a tax professional for exact figures.
           </p>
         </div>
       )}
